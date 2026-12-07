@@ -11,8 +11,18 @@ import { Footer } from "@/components/layout/Footer";
 import { Scene } from "@/components/animations/Scene";
 import { WhatsAppLauncher } from "@/components/contact/WhatsAppLauncher";
 import { JsonLd } from "@/components/layout/JsonLd";
+import { business } from "@/config/business";
+import { canRender, isGateOpen, legalGates } from "@/config/legal";
 
 export default function Home() {
+  // Gates are read here, on the server; client components get plain flags only.
+  const render = legalGates.productVisualization;
+  const imagery = legalGates.productImagery;
+  const product = canRender(render)
+    ? { preview: !isGateOpen(render), modelUrl: isGateOpen(render) ? business.signatureProductModelUrl : null }
+    : null;
+  const reference = canRender(imagery) ? { preview: !isGateOpen(imagery) } : null;
+
   return (
     <>
       <Loader />
@@ -20,12 +30,12 @@ export default function Home() {
       <SiteNav />
       <main id="main" className="relative z-(--z-content)">
         <Hero />
-        <Signature />
+        <Signature product={product} />
         <Scene id="story" aria-labelledby="story-title" density={0.28} tint={0.65}>
           <Manifesto />
         </Scene>
         <Scene id="gallery" aria-labelledby="gallery-title" density={0.3} tint={0.3}>
-          <Gallery />
+          <Gallery reference={reference} />
         </Scene>
         <Scene id="visit" aria-labelledby="visit-title" density={0.4} tint={0.5}>
           <Visit />

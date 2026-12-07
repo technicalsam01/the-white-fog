@@ -1,3 +1,5 @@
+import "server-only";
+
 /**
  * LEGAL APPROVAL GATES
  *
@@ -8,6 +10,9 @@
  *
  * To enable a gate, record who approved it, when, and the exact scope.
  * An 18+ popup does NOT make restricted advertising or sales lawful.
+ *
+ * Server-only: pages read the gates and pass plain flags to client components,
+ * so this configuration never reaches the browser.
  */
 
 export type LegalGate = {
@@ -52,10 +57,6 @@ export const legalGates = {
     scope: "Product-category wording in hero, story and metadata copy.",
   },
 } satisfies Record<string, LegalGate>;
-
-/** Copy shown wherever enquiries are possible. Do not weaken without legal review. */
-export const complianceNotice =
-  "This website and our WhatsApp line are for general enquiries and legally permitted non-tobacco merchandise only. We do not advertise, sell or take orders for tobacco, nicotine, e-cigarette or any other restricted product online.";
 
 export function isGateOpen(gate: LegalGate): boolean {
   return gate.approved && Boolean(gate.approvedBy) && Boolean(gate.approvedOn);

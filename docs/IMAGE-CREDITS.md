@@ -22,6 +22,12 @@ These photographs are **not** of The White Fog. On the page they are labelled as
 | `atmosphere/candlelit-lounge.jpg` (2400×1600) | Hero background | Dimly lit bar with tables, chairs, and glowing candles | Yanhao Fang (@alamanga) | [Unsplash](https://unsplash.com/photos/dimly-lit-bar-with-tables-chairs-and-glowing-candles-K_mH8Pdt_lY) | Unsplash License |
 | `story/velvet-doorway.jpg` (1600×2400) | Story / Manifesto | A velvet curtain hangs beside glass doors | atelierbyvineeth | [Unsplash](https://unsplash.com/photos/a-velvet-curtain-hangs-beside-glass-doors-cMT-u75jwAs) | Unsplash License |
 | `atmosphere/hazy-ridges.jpg` (2400×1350) | Hero closing line ("Some things are better felt than seen."), heavily graded | Green mountains under white sky during daytime | Hardik P (@kidrahandco) | [Unsplash](https://unsplash.com/photos/green-mountains-under-white-sky-during-daytime-JlMs-k1nuHM) | Unsplash License (not Unsplash+), confirmed on the photo page |
+| `gallery/velvet-folds.jpg` (2400×1800) | Gallery, frame 1 (wide) | Red textile | Nikola Bikar (@karbi) | [Unsplash](https://unsplash.com/photos/red-textile-BTxwgNaEwHc) | Unsplash License |
+| `gallery/palace-arch-light.jpg` (1601×2400) | Gallery, frame 2 | Black and brown building (Amber Palace, Jaipur) | Annie Spratt (@anniespratt) | [Unsplash](https://unsplash.com/photos/black-and-brown-building-ZbQ42sexvGQ) | Unsplash License |
+| `gallery/fog-lamps.jpg` (1606×2400) | Gallery, frame 3 | White light on road during night time | Danila Perevoshchikov (@danielspase) | [Unsplash](https://unsplash.com/photos/white-light-on-road-during-night-time-y4EkDeDEoSE) | Unsplash License |
+| `gallery/hawa-mahal-night.jpg` (1600×2400) | Gallery, frame 4 | Palace at night (Hawa Mahal, Jaipur) | Kirti Kalla (@kirtikalla) | [Unsplash](https://unsplash.com/photos/palace-at-night-JRhvllDBhzs) | Unsplash License |
+| `gallery/brass-disc.jpg` (2400×1600) | Gallery, frame 5 | A hand holding a polished gold sphere against a dark background | Spencer Liao (@spencerliao) | [Unsplash](https://unsplash.com/photos/hand-holding-polished-gold-sphere-KJeQKbxPw2U) | Unsplash License |
+| `gallery/jaipur-dome-night.jpg` (1600×2400) | Gallery, frame 6 | A large tower with a dome at night (Choti Chopad, Jaipur) | Pari Jain (@pmjain) | [Unsplash](https://unsplash.com/photos/a-large-tower-with-a-dome-at-night-jOk3d_FkpqE) | Unsplash License |
 
 Config: `src/config/imagery.ts` (static imports, so width, height and blur placeholders are automatic).
 
@@ -32,7 +38,9 @@ Removed from the Gallery on 2026-12-07: the five non-product mood frames (`galle
 The Gallery is one aligned grid of six cards (`src/components/gallery/FrameGrid.tsx`). It is filled from one of three sources:
 1. **Client photography** (`business.gallery`) always wins.
 2. Otherwise, when `canRender(legalGates.productImagery)` is true, the **legally gated photographs** below, fetched at runtime from the gated route.
-3. Otherwise, labelled placeholders (the photographer's shot list). No product photos and no product wording.
+3. Otherwise, the six licensed mood photographs above (non-product: velvet, Jaipur architecture at night, fog, brass), labelled “Mood references · not our store”. No product photos and no product wording.
+
+Added on 2026-12-07 so the public Gallery is not empty while the product-imagery gate is closed. Rejected while choosing: the Green (Vatika) Gate, Jaipur (`Sqk8stmmxG4`) and a dark arched corridor (`kURRUeKJZ7I`), because they show a deity statue and a shrine interior, which is inappropriate for this brand.
 
 ## Legally gated product photography — `legal-review/photography/`
 

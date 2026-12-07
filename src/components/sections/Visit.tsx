@@ -3,7 +3,7 @@ import { business } from "@/config/business";
 import { RevealText } from "@/components/animations/RevealText";
 import { FogMap } from "@/components/visit/FogMap";
 
-/** Server component. Renders honest pending states for unverified details. */
+/** Server component. Unverified details (street address, hours, Maps link) stay hidden until supplied. */
 export function Visit() {
   const { lat, lng } = business.cityCoordinates;
   return (
@@ -15,26 +15,21 @@ export function Visit() {
         </RevealText>
 
         <div className="glass mt-12 rounded-panel p-6 sm:p-8">
-          <dl className="grid gap-8 sm:grid-cols-2">
+          <dl className={`grid gap-8 ${business.openingHours.length ? "sm:grid-cols-2" : ""}`}>
             <div>
               <dt className="flex items-center gap-2 eyebrow">
                 <MapPin size={14} aria-hidden /> Address
               </dt>
               <dd className="mt-3 text-body text-ivory">
-                {business.address ?? (
-                  <>
-                    {business.city}, {business.region}
-                    <span className="mt-1 block text-small text-fg-subtle">Full address to be confirmed.</span>
-                  </>
-                )}
+                {business.address ?? `${business.city}, ${business.region}`}
               </dd>
             </div>
-            <div>
-              <dt className="flex items-center gap-2 eyebrow">
-                <Clock size={14} aria-hidden /> Hours
-              </dt>
-              <dd className="mt-3 text-body text-ivory">
-                {business.openingHours.length ? (
+            {business.openingHours.length > 0 && (
+              <div>
+                <dt className="flex items-center gap-2 eyebrow">
+                  <Clock size={14} aria-hidden /> Hours
+                </dt>
+                <dd className="mt-3 text-body text-ivory">
                   <ul className="grid gap-1">
                     {business.openingHours.map((h) => (
                       <li key={h.days} className="flex justify-between gap-4">
@@ -43,37 +38,23 @@ export function Visit() {
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <span className="text-fg-subtle">Opening hours to be confirmed.</span>
-                )}
-              </dd>
-            </div>
+                </dd>
+              </div>
+            )}
           </dl>
-          <div className="hairline my-8" />
-          {business.mapsUrl ? (
-            <a
-              href={business.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line-strong px-6 font-display-text text-label font-semibold text-ivory transition-colors hover:border-champagne hover:text-champagne"
-            >
-              Get directions on Google Maps <ArrowUpRight size={16} aria-hidden />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              aria-describedby="directions-pending"
-              className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-pill border border-line px-6 font-display-text text-label font-semibold text-fg-subtle"
-            >
-              Directions <ArrowUpRight size={16} aria-hidden />
-            </button>
-          )}
-          {!business.mapsUrl && (
-            <p id="directions-pending" className="mt-3 text-small text-fg-subtle">
-              Directions will be available once the store location is verified.
-            </p>
+          {business.mapsUrl && (
+            <>
+              <div className="hairline my-8" />
+              <a
+                href={business.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line-strong px-6 font-display-text text-label font-semibold text-ivory transition-colors hover:border-champagne hover:text-champagne"
+              >
+                Get directions on Google Maps <ArrowUpRight size={16} aria-hidden />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </>
           )}
         </div>
       </div>
@@ -85,7 +66,7 @@ export function Visit() {
           lat={lat}
           lng={lng}
           label={business.city}
-          sublabel="City centre · store pin once verified"
+          sublabel={`${business.region} · ${business.country}`}
           fallback={
             <div className="relative mx-auto aspect-square h-full max-w-full">
               <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>
@@ -122,7 +103,7 @@ export function Visit() {
           }
         />
         <figcaption id="coord-cap" className="sr-only">
-          Map of {business.city}, {business.region}. The pin marks the city centre; the store location is not yet verified.
+          Map of {business.city}, {business.region}. The pin marks the city centre.
         </figcaption>
       </figure>
     </div>

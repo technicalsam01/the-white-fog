@@ -1,22 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { getGsap } from "@/lib/gsap";
 import { setScene } from "@/lib/scene";
 import { media, pinLength } from "@/config/motion";
-import { business } from "@/config/business";
-import { canRender, isGateOpen, legalGates, legalPreview } from "@/config/legal";
 import type { SculptureController } from "@/components/signature/sculptureScene";
-import { ExplodedView, type ExplodedViewHandle } from "@/components/signature/ExplodedView";
+import type { ExplodedViewHandle } from "@/components/signature/ExplodedView";
+
+// Gated code loads only when the page asks for it.
+const ExplodedView = lazy(() => import("@/components/signature/ExplodedView").then((m) => ({ default: m.ExplodedView })));
 
 /**
- * LEGAL GATE: the product exploded view (layered renders of one hookah model)
- * only renders when legalGates.productVisualization is open, or in local
- * legal preview (`next dev` + NEXT_PUBLIC_LEGAL_PREVIEW=1). Otherwise the
- * abstract, non-product sculpture below is the fallback.
+ * LEGAL GATE: the product exploded view only renders when the page passes
+ * `product` (gate open, or local legal preview). Otherwise the abstract,
+ * non-product sculpture below is shown.
  */
-const productView = canRender(legalGates.productVisualization);
-const productPreviewOnly = productView && legalPreview && !isGateOpen(legalGates.productVisualization);
+export type SignatureProduct = { preview: boolean; modelUrl: string | null } | null;
 
 const productSteps = [
   { n: "01", title: "Assembled", body: "One object, one axis. Quiet from every angle." },
@@ -32,7 +31,9 @@ const abstractSteps = [
   { n: "04", title: "Return", body: "Everything settles back into one. Nothing out of place." },
 ];
 
-const steps = productView ? productSteps : abstractSteps;
+
+// Both step lists have the same length.
+const STEP_COUNT = abstractSteps.length;
 
 const labels = ["Crown", "Core", "Halo", "Base"];
 
@@ -40,7 +41,10 @@ const labels = ["Crown", "Core", "Halo", "Base"];
  * Signature exploded-view sequence. Three.js is imported only when the
  * section approaches the viewport. Product mode is legal-gated.
  */
-export function Signature() {
+export function Signature({ product }: { product: SignatureProduct }) {
+  const productView = product !== null;
+  const productUrl = product?.modelUrl ?? null;
+  const steps = productView ? productSteps : abstractSteps;
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const labelRefs = useRef<HTMLSpanElement[]>([]);
@@ -59,7 +63,6 @@ export function Signature() {
     let lastProgress = reduced ? 0.5 : 0;
     let activeNow = false;
 
-    const productUrl = isGateOpen(legalGates.productVisualization) ? business.signatureProductModelUrl : null;
 
     const hasWebGL = (() => {
       try {
@@ -117,7 +120,7 @@ export function Signature() {
           lastProgress = self.progress;
           ctrl?.setProgress(self.progress);
           explodedRef.current?.setProgress(self.progress);
-          setStep(Math.min(steps.length - 1, Math.floor(self.progress * steps.length * 0.999)));
+          setStep(Math.min(STEP_COUNT - 1, Math.floor(self.progress * STEP_COUNT * 0.999)));
         },
       });
     });
@@ -129,7 +132,7 @@ export function Signature() {
       mm.revert();
       ctrl?.dispose();
     };
-  }, []);
+  }, [productView, productUrl]);
 
   return (
     <section
@@ -180,7 +183,9 @@ export function Signature() {
 
       <div className="relative min-h-0 flex-1 motion-reduce:h-[60svh] motion-reduce:flex-none short-land:h-full lg:h-full motion-reduce:lg:h-svh motion-reduce:lg:flex-1">
         {productView ? (
-          <ExplodedView ref={explodedRef} preview={productPreviewOnly} />
+          <Suspense fallback={null}>
+            <ExplodedView ref={explodedRef} preview={product.preview} />
+          </Suspense>
         ) : (
           <>
             {/* CSS fallback / placeholder while three.js loads */}

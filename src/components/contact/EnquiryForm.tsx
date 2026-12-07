@@ -3,7 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { buildWhatsAppUrl, enquiryTopics, isWhatsAppConfigured, MESSAGE_MAX, type EnquiryTopicId } from "@/lib/whatsapp";
-import { complianceNotice } from "@/config/legal";
+import { complianceNotice } from "@/config/compliance";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { WhatsAppGlyph } from "./WhatsAppGlyph";
 

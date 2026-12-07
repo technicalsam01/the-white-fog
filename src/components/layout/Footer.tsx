@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { business, navigation } from "@/config/business";
-import { complianceNotice } from "@/config/legal";
+import { complianceNotice } from "@/config/compliance";
 import { LogoMark } from "@/components/brand/LogoMark";
 
 export function Footer() {
