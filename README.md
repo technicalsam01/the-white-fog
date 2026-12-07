@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The White Fog — website
 
-## Getting Started
+Single-page brand site for The White Fog, Jaipur. Next.js 16 (App Router), React 19, Tailwind CSS 4, GSAP, three.js and MapLibre GL.
 
-First, run the development server:
+## Run it
+
+Requires Node.js 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
+npm run start    # serves the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local` and fill in what you have. All three are public by design (they reach the browser); never put secrets in a `NEXT_PUBLIC_` variable.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Verified WhatsApp number, `91` + 10 digits. Until set, the enquiry form and WhatsApp button show a disabled state. |
+| `NEXT_PUBLIC_SITE_URL` | The live site URL, e.g. `https://example.com`. **Set this for production**: it is used for metadata and social previews. |
+| `NEXT_PUBLIC_LEGAL_PREVIEW` | `1` shows legally gated content in `next dev` only, for legal review. Ignored by production builds. |
 
-## Learn More
+## Before launch
 
-To learn more about Next.js, take a look at the following resources:
+- **Business details** live in `src/config/business.ts`. Every `TODO(client)` there is a fact only you can supply (address, Maps link, hours, Instagram, photography, approved copy). Empty values render an honest "to be confirmed" state, never a guess.
+- **Search indexing** is off (`launch.indexable` in `src/config/business.ts`). Turn it on once the details above are verified.
+- **Legal pages** (`/privacy`, `/terms`) are placeholders and must be written by a qualified legal professional. The privacy policy should mention that the map loads tiles from OpenFreeMap.
+- **Legal gates** in `src/config/legal.ts` keep product imagery, the product render and product wording off. Only open one with a recorded legal approval; see `docs/BLUEPRINT.md`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things are
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | What |
+|---|---|
+| `src/app/` | Page, layout, legal pages, icons, and the gated-asset route |
+| `src/components/sections/` | The page sections, in scroll order |
+| `src/components/visit/` | The interactive map (style, scene, component) |
+| `src/config/` | Business facts, copy, brand colours, motion timings, legal gates, imagery |
+| `legal-review/` | Legally gated assets, served only when their gate is open. Kept out of Git (see `.gitignore`); hand them over separately |
+| `public/images/` | Licensed mood photography |
+| `docs/` | Blueprint, image credits and licences, brand / logo guide |
 
-## Deploy on Vercel
+## Third-party services
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Map:** [OpenFreeMap](https://openfreemap.org) vector tiles with OpenStreetMap data. Free, no API key; the on-map credit is required and must stay.
+- **Fonts:** Google Fonts via `next/font`, self-hosted at build time.
+- **WhatsApp:** `wa.me` links only. No form data is stored or sent to a server by this site.

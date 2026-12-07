@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" fill="none" role="img" aria-label="The White Fog">
+  <!-- Doorway mark: a Jaipur arch, fog drifting across its threshold, one warm gem of light inside. For light backgrounds. -->
+  <defs>
+    <mask id="twf-gaps"><rect width="48" height="64" fill="#fff"/><rect x="3.5" y="38" width="5" height="4" fill="#000"/><rect x="39.5" y="45" width="5" height="4" fill="#000"/><rect x="3.5" y="52" width="5" height="4" fill="#000"/></mask>
+  </defs>
+  <path d="M6 62V26C6 14 17 9 24 2C31 9 42 14 42 26V62" stroke="#761E32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" mask="url(#twf-gaps)"/>
+  <path d="M24 15.5L26.5 18.5L24 21.5L21.5 18.5Z" fill="#761E32"/>
+  <path d="M1 40H30" stroke="#080708" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M15 47H47" stroke="#080708" stroke-width="1.6" stroke-linecap="round" opacity=".62"/>
+  <path d="M4 54H34" stroke="#080708" stroke-width="1.6" stroke-linecap="round" opacity=".34"/>
+</svg>

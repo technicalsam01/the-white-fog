@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# Legally gated assets: kept local until a recorded legal approval (see src/config/legal.ts).
+/legal-review/
+
+# Local tool config
+/.claude/
