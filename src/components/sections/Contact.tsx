@@ -5,12 +5,12 @@ export function Contact() {
   return (
     <div className="grid gap-14 px-gutter py-section lg:grid-cols-12">
       <div className="lg:col-span-5">
-        <p className="eyebrow">06 — Contact</p>
+        <p className="eyebrow">07 — Contact</p>
         <RevealText as="h2" mode="chars" id="contact-title" className="mt-5 font-display text-display font-black">
-          Say hello
+          Enquire
         </RevealText>
         <p className="mt-8 max-w-[34ch] font-serif text-lead text-fg-muted italic">
-          Questions about visiting, the store, or our hookahs and accessories — write to us and continue on WhatsApp.
+          Looking for a hookah, a replacement part or an accessory? Write your message here and send it to us on WhatsApp.
         </p>
       </div>
       <div className="relative lg:col-span-7">

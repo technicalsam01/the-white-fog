@@ -9,9 +9,9 @@ export function Visit() {
   return (
     <div className="grid gap-16 px-gutter py-section lg:grid-cols-12 lg:items-center">
       <div className="lg:col-span-6">
-        <p className="eyebrow">05 — Visit</p>
+        <p className="eyebrow">06 — Visit</p>
         <RevealText as="h2" mode="chars" id="visit-title" className="mt-5 font-display text-display font-black">
-          Find the fog
+          Visit the store
         </RevealText>
 
         <div className="glass mt-12 rounded-panel p-6 sm:p-8">

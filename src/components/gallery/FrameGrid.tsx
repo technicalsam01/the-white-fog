@@ -18,7 +18,10 @@ export const gridSlots = [
   { span: "md:col-span-4", sizes: "(min-width: 768px) 33vw, 100vw" },
   { span: "md:col-span-4", sizes: "(min-width: 768px) 33vw, 100vw" },
   { span: "md:col-span-4", sizes: "(min-width: 768px) 33vw, 100vw" },
-] as const;
+];
+
+/** Four portrait cards: one row on large screens, two by two on tablets. */
+export const quadSlots = [0, 1, 2, 3].map(() => ({ span: "md:col-span-6 lg:col-span-3", sizes: "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" }));
 
 export type Frame = {
   title: string;
@@ -27,6 +30,8 @@ export type Frame = {
   image: { src: string | StaticImageData; alt: string };
   /** "contain": a cut-out render shown whole on the textured card, not cropped. */
   fit?: "cover" | "contain";
+  /** CSS object-position for cover images (crop focus). */
+  position?: string;
   credit?: Credit;
   /** Apply the site's colour grade (stock photography only). */
   graded: boolean;
@@ -34,24 +39,11 @@ export type Frame = {
   unoptimized?: boolean;
 };
 
-function CreditLine({ credit }: { credit: Credit }) {
-  return (
-    <span className="text-label text-fg-subtle">
-      Photo:{" "}
-      <a
-        href={credit.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline decoration-line-strong underline-offset-4 hover:text-ivory"
-      >
-        {credit.creator} / {credit.source}
-      </a>
-    </span>
-  );
-}
-
-/** @param frames cards in slot order (up to six). */
-export function FrameGrid({ frames }: { frames: Frame[] }) {
+/**
+ * @param frames cards in slot order.
+ * @param slots  grid layout; defaults to the six-card grid.
+ */
+export function FrameGrid({ frames, slots = gridSlots }: { frames: Frame[]; slots?: { span: string; sizes: string }[] }) {
   const rootRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -87,8 +79,8 @@ export function FrameGrid({ frames }: { frames: Frame[] }) {
 
   return (
     <ul ref={rootRef} className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-x-6 md:gap-y-10">
-      {frames.slice(0, gridSlots.length).map((asset, i) => {
-        const slot = gridSlots[i];
+      {frames.slice(0, slots.length).map((asset, i) => {
+        const slot = slots[i];
         const n = String(i + 1).padStart(2, "0");
         const contain = asset.fit === "contain";
         return (
@@ -131,7 +123,9 @@ export function FrameGrid({ frames }: { frames: Frame[] }) {
                         alt={asset.image.alt}
                         fill
                         unoptimized={asset.unoptimized}
+                        placeholder={typeof asset.image.src === "object" && asset.image.src.blurDataURL ? "blur" : "empty"}
                         sizes={slot.sizes}
+                        style={asset.position ? { objectPosition: asset.position } : undefined}
                         className={`object-cover transition-[scale,filter] duration-(--duration-base) ease-(--ease-out-expo) group-hover:scale-[1.04] ${
                           asset.graded ? "grade-img group-hover:saturate-[0.85]" : ""
                         }`}
@@ -156,7 +150,6 @@ export function FrameGrid({ frames }: { frames: Frame[] }) {
                   {n} — {asset.title}
                 </span>
                 {asset.note && <span className="text-label text-fg-subtle">{asset.note}</span>}
-                {asset.credit && <CreditLine credit={asset.credit} />}
               </figcaption>
             </figure>
           </li>

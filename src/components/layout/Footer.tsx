@@ -12,7 +12,7 @@ export function Footer() {
       </h2>
       <p
         aria-hidden
-        className="pointer-events-none font-display text-[min(24rem,calc(100cqw/3.66))] leading-[0.78] font-black whitespace-nowrap text-outline select-none"
+        className="pointer-events-none font-display text-[min(24rem,calc(100cqw/3.9))] leading-[0.78] font-black whitespace-nowrap text-outline select-none"
       >
         White fog
       </p>

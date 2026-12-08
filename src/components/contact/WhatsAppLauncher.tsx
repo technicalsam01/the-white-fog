@@ -153,7 +153,7 @@ export function WhatsAppLauncher() {
           >
             <div data-stagger className="flex items-start justify-between gap-4">
               <div>
-                <p className="eyebrow">Private line</p>
+                <p className="eyebrow">WhatsApp enquiry</p>
                 <h2 id="enquiry-title" className="mt-2 font-display text-title font-black">
                   Start a conversation
                 </h2>

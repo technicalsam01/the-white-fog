@@ -71,20 +71,21 @@ export const business = {
  */
 export const copy = {
   // TODO(client): approve tagline.
-  tagline: "Premium hookahs & accessories, chosen with a quiet eye.",
-  heroAfterline: "Some things are better felt than seen.",
+  tagline: "Hookahs, accessories and replacement parts in Malviya Nagar, Jaipur.",
+  heroAfterline: "Everything for your hookah, in one store.",
   // TODO(client): approve manifesto.
   manifesto:
-    "We believe a hookah should be chosen like any fine object — for the weight of the glass, the finish of the metal and the way every part meets the next. At The White Fog we keep hookahs and accessories for those who notice the detail.",
+    "The White Fog is a hookah store in Malviya Nagar, Jaipur. We sell hookahs and hookah accessories, and help customers choose a complete setup or find the right part for the hookah they already own.",
   // TODO(client): approved factual business description (no claims, awards or history unless verified).
   description:
     "The White Fog is a hookah store in Malviya Nagar, Jaipur, for premium hookahs and accessories. Visit the store or message us on WhatsApp.",
 } as const;
 
 export const navigation = [
-  { id: "signature", label: "Signature" },
-  { id: "story", label: "Story" },
+  { id: "signature", label: "Hookah" },
+  { id: "story", label: "About" },
   { id: "collection", label: "Collection" },
+  { id: "gallery", label: "Gallery" },
   { id: "visit", label: "Visit" },
   { id: "contact", label: "Contact" },
 ] as const;

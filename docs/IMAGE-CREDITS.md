@@ -11,17 +11,15 @@ Licence checks were made on each photo page on **2026-12-07**. Licence terms can
 | [Unsplash License](https://unsplash.com/license) | Free | Not required (we credit anyway) | You may not sell unaltered copies, or compile the photos into a competing image service. No model or property releases are provided. |
 | [Pexels License](https://www.pexels.com/license/) | Free | Not required (we credit anyway) | You may not sell unaltered copies, imply endorsement by people or brands shown, or redistribute the photos as-is on other stock platforms. No releases are provided. |
 
-> **Important:** both licences cover copyright only. They do **not** clear trademarks, products, places or people shown in a photo. A lawyer must review the product photographs (below) before publication.
+> **Important:** both licences cover copyright only. They do **not** clear trademarks, products, places or people shown in a photo. Photographs of hookahs show generic, unbranded products.
 
-## Public mood photography — `public/images/`
+## Other public photography — `public/images/atmosphere/`
 
-These photographs are **not** of The White Fog. On the page they are labelled as mood or reference photography, and credited in place.
+Not of The White Fog.
 
 | File | Used in | Title on source | Creator | Source | Licence |
 |---|---|---|---|---|---|
-| `atmosphere/candlelit-lounge.jpg` (2400×1600) | Hero background | Dimly lit bar with tables, chairs, and glowing candles | Yanhao Fang (@alamanga) | [Unsplash](https://unsplash.com/photos/dimly-lit-bar-with-tables-chairs-and-glowing-candles-K_mH8Pdt_lY) | Unsplash License |
-| `story/velvet-doorway.jpg` (1600×2400) | Story / Manifesto | A velvet curtain hangs beside glass doors | atelierbyvineeth | [Unsplash](https://unsplash.com/photos/a-velvet-curtain-hangs-beside-glass-doors-cMT-u75jwAs) | Unsplash License |
-| `atmosphere/hazy-ridges.jpg` (2400×1350) | Hero closing line ("Some things are better felt than seen."), heavily graded | Green mountains under white sky during daytime | Hardik P (@kidrahandco) | [Unsplash](https://unsplash.com/photos/green-mountains-under-white-sky-during-daytime-JlMs-k1nuHM) | Unsplash License (not Unsplash+), confirmed on the photo page |
+| `atmosphere/hazy-ridges.jpg` (2400×1350) | Hero closing line, heavily graded | Green mountains under white sky during daytime | Hardik P (@kidrahandco) | [Unsplash](https://unsplash.com/photos/green-mountains-under-white-sky-during-daytime-JlMs-k1nuHM) | Unsplash License (not Unsplash+), confirmed on the photo page |
 
 Config: `src/config/imagery.ts` (static imports, so width, height and blur placeholders are automatic).
 
@@ -29,18 +27,37 @@ Removed from the Gallery on 2026-12-07: the five non-product mood frames (`galle
 
 ## Collection — how the grid is filled
 
-The Collection is one aligned grid of six cards (`src/components/gallery/FrameGrid.tsx`): Hookahs, Bowls, Hoses, Mouthpieces, Glass bases, Stems & spares (`collection` in `src/config/imagery.ts`).
-1. **Client product photography** (`business.gallery`, same order) replaces the render in its tile.
-2. Otherwise each tile shows a cut-out of the signature render (`public/images/collection/*.webp`), cropped from the exploded-view layers with sharp. Original work, no third-party licence. Labelled "Illustrative renders" on the page.
+The Collection is one aligned grid of six cards (`src/components/gallery/FrameGrid.tsx`): Hookahs, Hookah charcoal, Bowls & HMDs, Hoses & mouthpieces, Glass bases, Accessories (`collection` in `src/config/imagery.ts`). Flavours are left out on purpose: see `docs/CONTENT-RULES.md` (COTPA s.5).
+1. **Client product photography** (`business.gallery`, same order) replaces the stock photo in its card.
+2. Otherwise each card shows a representative stock photo from `public/images/collection/` (**not** of The White Fog or its stock), labelled "Representative photos" on the page. Re-encoded with sharp (max 2400 px, sRGB, JPEG q80, metadata stripped). Licences confirmed on each photo page on **2026-12-08**: "Free to use under the Unsplash License" (Unsplash) and "License: Free" (Pexels).
+
+| File | Card | Creator | Source |
+|---|---|---|---|
+| `collection/hookahs.jpg` | Hookahs | Alex Muzenhardt | [Unsplash 3bloh6bFO_w](https://unsplash.com/photos/collection-of-ornate-hookahs-for-sale-3bloh6bFO_w) |
+| `collection/charcoal.jpg` | Hookah charcoal | Leon Kohle | [Pexels 12568621](https://www.pexels.com/photo/charcoal-on-a-metal-plate-12568621/) |
+| `collection/bowls-hmds.jpg` | Bowls & HMDs | Cachimberos Spain | [Pexels 21243829](https://www.pexels.com/photo/aluminum-foil-wrapped-on-shisha-21243829/) |
+| `collection/hoses-mouthpieces.jpg` | Hoses & mouthpieces | Awesome Sauce Creative | [Unsplash _ynhWwRBKXk](https://unsplash.com/photos/green-and-gray-hookah-_ynhWwRBKXk) |
+| `collection/glass-bases.jpg` | Glass bases | Pavel Danilyuk | [Pexels 7518749](https://www.pexels.com/photo/a-selection-of-hookahs-7518749/) |
+| `collection/accessories.jpg` | Accessories | Sergei Starostin | [Pexels 28834323](https://www.pexels.com/photo/glowing-charcoal-in-metal-holder-close-up-28834323/) |
+
+Removed on 2026-12-08: the six render cut-outs (`collection/{hookahs,bowls,hoses,mouthpieces,glass-bases,stems}.webp`) that filled the cards until then.
 
 Removed on 2026-12-08: the six Jaipur mood photographs that filled the Gallery from 2026-12-07 (`gallery/velvet-folds.jpg`, `palace-arch-light.jpg`, `fog-lamps.jpg`, `hawa-mahal-night.jpg`, `brass-disc.jpg`, `jaipur-dome-night.jpg`), on the client's instruction that the site should not read as a Jaipur mood board.
 
-## Unpublished stock hookah photography — `legal-review/photography/`
+## Hookah photography — `public/images/hookah/`
 
-These files are **not published** and are kept out of Git: the client will supply its own product photographs instead, so no stock product photos were selected. The record below is kept for licensing history.
+Representative stock photos, **not** of The White Fog or its stock, until the client supplies its own product photos. Restored to the site on 2026-12-08 at the client's direction (they were previously kept in `legal-review/photography/`, which still holds the originals). Licences re-confirmed on each photo page on **2026-12-08**: "Free to use under the Unsplash License" (Unsplash) and "License: Free" (Pexels).
+
+| File | Used in |
+|---|---|
+| `bowl-smoke-foil.jpg` | Hero background (graded) |
+| `hookah-bar-pendants.jpg` | About the store, beside the paragraph (credited in the caption) |
+| `hookah-lounge-smoke.jpg`, `charcoal-cubes-glow.jpg`, `coal-on-foil.jpg`, `tongs-coal-dim.jpg` | Gallery, in that order (credited under each card) |
+
+Source record:
 
 
-The set holds **six photographs, each of a different subject and from a different shoot**. Each licence was confirmed on its photo page on **2026-12-07**: "Free to use under the Unsplash License" on Unsplash (neither is Unsplash+), and "License: Free" on Pexels. Each file was downloaded once, re-encoded with sharp (longest edge at most 2400 px, sRGB JPEG at q80 with mozjpeg) and stripped of all metadata (no EXIF, XMP or ICC).
+The set holds **six photographs, each of a different subject and from a different shoot**. Each licence was first confirmed on its photo page on **2026-12-07**: "Free to use under the Unsplash License" on Unsplash (neither is Unsplash+), and "License: Free" on Pexels. Each file was downloaded once, re-encoded with sharp (longest edge at most 2400 px, sRGB JPEG at q80 with mozjpeg) and stripped of all metadata (no EXIF, XMP or ICC).
 
 | # | File | Subject | Title on source | Creator | Source | Licence |
 |---|---|---|---|---|---|---|
@@ -70,7 +87,7 @@ Retired from the gated set on 2026-12-07 (removed from the folder during the han
   2. Install three.js temporarily (`npm i --no-save three@0.187`; the site no longer depends on it), symlink `three` to `node_modules/three` and create an empty `out/` folder.
   3. Run `python3 render_server.py <folder> 4173` and open `http://127.0.0.1:4173`.
 - **Masters:** lossless PNGs in `source/`, 1400×2400 RGBA each. `stem-upper.png` and `downstem.png` are `stem.png` split at y = 1560 px, so the glass base can tint the downstem.
-- **Delivery files:** WebP with full-quality alpha, 8–69 KB each. Published in `public/renders/hookah/`: `base`, `downstem`, `stem`, `hose`, `mouthpiece`, `tray`, `bowl`, `lid`, `coal`, `coal-glow` and `manifest.json`. `assembled.webp` stays with the sources in `legal-review/exploded-view/` (only the Collection tile is cut from it).
+- **Delivery files:** WebP with full-quality alpha, 8–69 KB each. Published in `public/renders/hookah/`: `base`, `downstem`, `stem`, `hose`, `mouthpiece`, `tray`, `bowl`, `lid`, `coal`, `coal-glow` and `manifest.json`. `assembled.webp` stays with the sources in `legal-review/exploded-view/` (the Collection tiles were cut from it until 2026-12-08).
 - **Stacking:** every layer is a full transparent frame. Stacking them in `manifest.parts` order reproduces `assembled.webp`; this was checked by compositing.
 - **Manifest:** `manifest.json` holds the central axis, the label anchors and edges, and the joint points, all normalised to 0–1.
 - **Coal and atmosphere:** `?mode=effects` renders `coal.webp` (three charcoal cubes on the heat manager, occluded by the lid) and `coal-glow.webp` (only the lit cracks), in the same frame as the other layers. Both move with the lid. It also writes `effects.json`, which is merged into `manifest.json` as `effects`: emitter points for the coal (`embers`), the vent, the bowl and the mouthpiece tip, plus `unit`, the size of one model unit as a fraction of the frame height. The two coal layers are declared in the manifest's `extraLayers` (which part they move with, and which one is the glow). The live ember, flame and smoke overlay (`src/components/signature/atmosphereFx.ts`) is drawn in the browser from those points. (Removed on 2026-12-08 and restored the same day at the client's direction.) `assembled.webp` does not include the coal. With the coal group hidden, the harness reproduces the existing part layers (checked on 2026-12-07: alpha identical, about 64 dB PSNR on colour).
@@ -104,5 +121,5 @@ Retired from the gated set on 2026-12-07 (removed from the folder during the han
 
 ## Still needed from the client
 
-- Authentic, rights-cleared product photographs for the Collection: hookahs, bowls, hoses, mouthpieces, glass bases, stems & spares (six, in that order). They go in `business.gallery` in `src/config/business.ts` and replace the render tiles.
+- Authentic, rights-cleared product photographs for the Collection: hookahs, hookah charcoal, bowls & HMDs, hoses & mouthpieces, glass bases, accessories (six, in that order). They go in `business.gallery` in `src/config/business.ts` and replace the stock photos.
 - If product photography is ever approved: the client's own product shots, with property releases, instead of stock.

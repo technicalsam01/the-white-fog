@@ -16,10 +16,11 @@
 ## 2. Story sequence
 
 1. **Loader** — monogram + counter tied to `document.fonts.ready`; ≤1.6 s; skippable; skipped on repeat visit / reduced motion.
-2. **Hero — "Enter the fog"** — *the* (serif italic) / **WHITE** (letters rise through masks) / **FOG** (letters fall from above and settle with an impact squash). A graded candle-lit lounge photograph sits behind the type, drifts on scroll and dissolves into the whiteout. Scroll: press → crush → letters fall → dust → whiteout → clears to a single serif line.
+2. **Hero** — *the* (serif italic) / **WHITE** (letters rise through masks) / **FOG** (letters fall from above and settle with an impact squash). A graded photograph of smoke beside a hookah bowl sits behind the type, drifts on scroll and dissolves into the whiteout. Scroll: press → crush → letters fall → dust → whiteout → clears to a single serif line.
 3. **Signature — "Anatomy of Quiet"** — layered transparent renders of one hookah model explode along a central axis with connector lines and labels, then reassemble (`src/components/signature/ExplodedView.tsx`, files in `public/renders/hookah/`). Coal and coal-glow layers ride with the heat manager; a Canvas 2D overlay (`atmosphereFx.ts`) adds embers, flame and smoke.
-4. **Manifesto** — scroll-scrubbed word illumination; editorial velvet-doorway photograph (mask reveal + parallax) beside the three principles.
-5. **Collection** — one aligned six-card grid with clip reveals: Hookahs, Bowls, Hoses, Mouthpieces, Glass bases, Stems & spares. Each tile shows a cut-out of the signature render until a client product photograph (`business.gallery`, same order) replaces it.
+4. **About the store** — scroll-scrubbed word illumination; a photograph of hookahs (mask reveal + parallax) beside three points: hookahs, accessories, advice.
+5. **Collection** — one aligned six-card grid with clip reveals: Hookahs, Hookah charcoal, Bowls & HMDs, Hoses & mouthpieces, Glass bases, Accessories. Each card shows a representative stock photo until a client product photograph (`business.gallery`, same order) replaces it. No flavours (COTPA s.5).
+5b. **Gallery** — four representative hookah photographs (charcoal, coal on the bowl, tongs, a brass hookah) with credits.
 6. **Visit** — interactive dark map (MapLibre GL + OpenFreeMap/OpenStreetMap, lazy-loaded) with the store pin from the Google listing; the coordinate graphic is its fallback. Address, hours, phone and directions from config.
 7. **Contact** — dark smoked-glass WhatsApp enquiry panel; the visitor composes their own message.
 8. **Footer** — ghost wordmark, navigation, legal links, compliance statement.

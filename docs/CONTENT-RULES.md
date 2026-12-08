@@ -32,5 +32,5 @@ The client approved the brand direction and has confirmed that the business hold
 These are open questions for a lawyer. Each stays on the site in the meantime:
 
 - [ ] Whether a court would treat promoting the hookah device as *indirect* tobacco advertising under COTPA s.5. No ruling has been found.
-- [ ] The hero background photograph (`public/images/atmosphere/candlelit-lounge.jpg`, a dim bar interior). Next to hookah wording, it could be read as a lounge (see the Rajasthan rule above).
+- [ ] Two stock photos are titled by their photographers as a bar or lounge (`hookah-bar-pendants.jpg`, `hookah-lounge-smoke.jpg`). The site's copy describes a retail store, and the captions say the photos are representative. A lawyer may want to confirm this reads clearly as retail (see the Rajasthan rule above).
 - [ ] The Privacy and Terms pages.

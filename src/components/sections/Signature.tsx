@@ -7,10 +7,10 @@ import { pinLength, media } from "@/config/motion";
 import { ExplodedView, type ExplodedViewHandle } from "@/components/signature/ExplodedView";
 
 const steps = [
-  { n: "01", title: "Assembled", body: "One hookah, one axis. Quiet from every angle." },
-  { n: "02", title: "Separation", body: "Each part lifts away along the centre line." },
-  { n: "03", title: "Anatomy", body: "Glass base, stem, tray, bowl, hose and mouthpiece — every part named." },
-  { n: "04", title: "Return", body: "Everything settles back into one. Nothing out of place." },
+  { n: "01", title: "The hookah", body: "Glass base, stem, tray, bowl, heat manager, hose and mouthpiece." },
+  { n: "02", title: "Parts", body: "Every part comes apart for cleaning and can be replaced on its own." },
+  { n: "03", title: "Anatomy", body: "Know the part you need? Ask us for one that fits your hookah." },
+  { n: "04", title: "Assembled", body: "Back together and ready for the coal." },
 ];
 
 const STEP_COUNT = steps.length;
@@ -56,11 +56,11 @@ export function Signature() {
     >
       <div className="relative z-10 flex flex-col justify-between px-gutter pt-24 pb-4 short-land:w-[48%] short-land:pt-20 short-land:pb-5 lg:w-[42%] lg:pt-36 lg:pb-16">
         <div>
-          <p className="eyebrow">02 — Signature</p>
+          <p className="eyebrow">02 — The hookah</p>
           <h2 id="signature-title" className="mt-5 font-display text-headline font-black">
             Anatomy
             <br />
-            <span className="font-serif font-normal text-champagne normal-case italic">of quiet</span>
+            <span className="font-serif font-normal text-champagne normal-case italic">of a hookah</span>
           </h2>
         </div>
 

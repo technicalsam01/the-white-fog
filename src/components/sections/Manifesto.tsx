@@ -10,9 +10,9 @@ import { drawChingari, mulberry32, seedChingari } from "@/lib/chingari";
 import { RevealText } from "@/components/animations/RevealText";
 
 const principles = [
-  { k: "Glass", line: "Clear, weighty bases chosen to hold the light." },
-  { k: "Metal", line: "Stems and trays with a finish worth touching." },
-  { k: "Fit", line: "Every part seated true, from bowl to mouthpiece." },
+  { k: "Hookahs", line: "Complete hookahs: glass base, stem, tray, bowl, hose and mouthpiece." },
+  { k: "Accessories", line: "Bowls, hoses, mouthpieces, stems and other replacement parts. Ask what is in stock." },
+  { k: "Advice", line: "Not sure what fits? Bring your hookah in, or send us a photo on WhatsApp." },
 ];
 
 /**
@@ -107,14 +107,14 @@ export function Manifesto() {
     <div className="relative px-gutter py-section">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-3">
-          <p className="eyebrow">03 — Story</p>
+          <p className="eyebrow">03 — About the store</p>
           {/* TODO(client): the story copy (config/business.ts) is a draft until approved. */}
         </div>
         <div className="relative lg:col-span-9">
           {/* behind the first line: earlier in the DOM, and the paragraph is positioned above it */}
           <canvas ref={sparkRef} aria-hidden className="pointer-events-none absolute inset-x-0 -top-10 h-[calc(100%+2.5rem)] w-full lg:-top-24 lg:h-[calc(100%+6rem)]" />
           <h2 id="story-title" className="sr-only">
-            Our story
+            About the store
           </h2>
           <p
             ref={textRef}
@@ -156,12 +156,7 @@ export function Manifesto() {
             <div aria-hidden className="grade absolute inset-0" />
             <div aria-hidden className="absolute inset-0 bg-linear-to-t from-obsidian/70 via-transparent to-transparent" />
           </div>
-          <figcaption className="mt-3 text-label text-fg-subtle">
-            Mood reference, not our store · Photo:{" "}
-            <a href={imagery.story.credit.url} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ivory">
-              {imagery.story.credit.creator} / {imagery.story.credit.source}
-            </a>
-          </figcaption>
+          <figcaption className="mt-3 text-label text-fg-subtle">Representative photo</figcaption>
         </figure>
 
       <ul className="grid gap-14 self-end lg:col-span-5 lg:col-start-8">

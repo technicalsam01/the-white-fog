@@ -308,14 +308,15 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative flex h-svh min-h-[34rem] flex-col justify-end overflow-clip px-gutter pb-[clamp(2rem,6vh,4rem)] short-land:min-h-0 short-land:pb-5"
     >
-      {/* Mood photograph (licensed stock, not the store) graded into the palette. */}
+      {/* Hookah photograph (licensed stock, not the store) graded into the palette. */}
       <div data-hero-bg aria-hidden className="pointer-events-none absolute inset-0 will-change-transform">
         <div data-hero-bg-in className="absolute inset-0">
           <Image
             src={imagery.hero.image}
             alt=""
             fill
-            preload
+            loading="eager"
+            fetchPriority="high"
             placeholder="blur"
             sizes="100vw"
             className="grade-img object-cover object-[50%_60%] opacity-45 sm:opacity-70"
@@ -389,9 +390,9 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-gutter top-[clamp(6rem,14vh,9rem)] flex items-start justify-end gap-6">
         <div data-meta-out className="hidden sm:block">
           <p data-meta className="eyebrow text-right">
-            Scene 01
+            Hookah store
             <br />
-            <span className="text-fg-subtle">Enter the fog</span>
+            <span className="text-fg-subtle">Malviya Nagar, Jaipur</span>
           </p>
         </div>
       </div>
@@ -448,7 +449,7 @@ export function Hero() {
           <span className="relative block h-10 w-px overflow-hidden bg-line-strong">
             <span className="absolute inset-x-0 top-0 block h-1/2 animate-[cue_2.2s_var(--ease-in-out-quart)_infinite] bg-champagne" />
           </span>
-          <span className="font-display-text text-label">Scroll to enter</span>
+          <span className="font-display-text text-label">Scroll to explore</span>
         </a>
         </div>
       </div>

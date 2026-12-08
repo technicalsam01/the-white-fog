@@ -40,7 +40,7 @@ Copy `.env.example` to `.env.local` and fill in what you have. All three are pub
 | `src/config/` | Business facts, copy, brand colours, motion timings, imagery |
 | `legal-review/` | Unpublished working files (stock hookah photos not selected for the site, and the render's source). Kept out of Git (see `.gitignore`) |
 | `public/renders/hookah/` | Signature exploded-view layers, including the coal layers |
-| `public/images/` | Licensed mood photography and the Collection render tiles |
+| `public/images/` | Licensed hookah photography (Gallery, Collection) and one graded background |
 | `docs/` | Blueprint, image credits and licences, brand / logo guide |
 
 ## Third-party services

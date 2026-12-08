@@ -2,9 +2,9 @@ import { business } from "@/config/business";
 
 export const enquiryTopics = [
   { id: "general", label: "General enquiry" },
-  { id: "visit", label: "Store visit & hours" },
   { id: "merch", label: "Hookahs & accessories" },
-  { id: "business", label: "Business & collaborations" },
+  { id: "parts", label: "Replacement parts" },
+  { id: "visit", label: "Store visit & hours" },
 ] as const;
 
 export type EnquiryTopicId = (typeof enquiryTopics)[number]["id"];

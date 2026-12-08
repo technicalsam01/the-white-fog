@@ -115,7 +115,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
                 if (status === "error" || status === "sent") setStatus("idle");
               }}
               className="resize-none rounded-xl border border-line-strong bg-obsidian/40 px-4 py-3 text-body text-ivory placeholder:text-fg-subtle focus:border-champagne focus:outline-none aria-[invalid=true]:border-danger"
-              placeholder="How can we help?"
+              placeholder="Which hookah, part or accessory are you looking for?"
             />
           </label>
         </div>
