@@ -22,33 +22,25 @@ These photographs are **not** of The White Fog. On the page they are labelled as
 | `atmosphere/candlelit-lounge.jpg` (2400×1600) | Hero background | Dimly lit bar with tables, chairs, and glowing candles | Yanhao Fang (@alamanga) | [Unsplash](https://unsplash.com/photos/dimly-lit-bar-with-tables-chairs-and-glowing-candles-K_mH8Pdt_lY) | Unsplash License |
 | `story/velvet-doorway.jpg` (1600×2400) | Story / Manifesto | A velvet curtain hangs beside glass doors | atelierbyvineeth | [Unsplash](https://unsplash.com/photos/a-velvet-curtain-hangs-beside-glass-doors-cMT-u75jwAs) | Unsplash License |
 | `atmosphere/hazy-ridges.jpg` (2400×1350) | Hero closing line ("Some things are better felt than seen."), heavily graded | Green mountains under white sky during daytime | Hardik P (@kidrahandco) | [Unsplash](https://unsplash.com/photos/green-mountains-under-white-sky-during-daytime-JlMs-k1nuHM) | Unsplash License (not Unsplash+), confirmed on the photo page |
-| `gallery/velvet-folds.jpg` (2400×1800) | Gallery, frame 1 (wide) | Red textile | Nikola Bikar (@karbi) | [Unsplash](https://unsplash.com/photos/red-textile-BTxwgNaEwHc) | Unsplash License |
-| `gallery/palace-arch-light.jpg` (1601×2400) | Gallery, frame 2 | Black and brown building (Amber Palace, Jaipur) | Annie Spratt (@anniespratt) | [Unsplash](https://unsplash.com/photos/black-and-brown-building-ZbQ42sexvGQ) | Unsplash License |
-| `gallery/fog-lamps.jpg` (1606×2400) | Gallery, frame 3 | White light on road during night time | Danila Perevoshchikov (@danielspase) | [Unsplash](https://unsplash.com/photos/white-light-on-road-during-night-time-y4EkDeDEoSE) | Unsplash License |
-| `gallery/hawa-mahal-night.jpg` (1600×2400) | Gallery, frame 4 | Palace at night (Hawa Mahal, Jaipur) | Kirti Kalla (@kirtikalla) | [Unsplash](https://unsplash.com/photos/palace-at-night-JRhvllDBhzs) | Unsplash License |
-| `gallery/brass-disc.jpg` (2400×1600) | Gallery, frame 5 | A hand holding a polished gold sphere against a dark background | Spencer Liao (@spencerliao) | [Unsplash](https://unsplash.com/photos/hand-holding-polished-gold-sphere-KJeQKbxPw2U) | Unsplash License |
-| `gallery/jaipur-dome-night.jpg` (1600×2400) | Gallery, frame 6 | A large tower with a dome at night (Choti Chopad, Jaipur) | Pari Jain (@pmjain) | [Unsplash](https://unsplash.com/photos/a-large-tower-with-a-dome-at-night-jOk3d_FkpqE) | Unsplash License |
 
 Config: `src/config/imagery.ts` (static imports, so width, height and blur placeholders are automatic).
 
 Removed from the Gallery on 2026-12-07: the five non-product mood frames (`gallery/spiral-staircase.jpg` by Bruno BD, `gallery/narrow-room.jpg` by Yanhao Fang, `gallery/brass-still-life.jpg` and `gallery/ring-of-fire.jpg` by Alexandr Popadin, `gallery/crystal-glass.jpg` by Nastia Petruk, all Unsplash). Nothing else imported them, so the files were deleted.
 
-## Gallery — how the grid is filled
+## Collection — how the grid is filled
 
-The Gallery is one aligned grid of six cards (`src/components/gallery/FrameGrid.tsx`). It is filled from one of three sources:
-1. **Client photography** (`business.gallery`) always wins.
-2. Otherwise, when `canRender(legalGates.productImagery)` is true, the **legally gated photographs** below, fetched at runtime from the gated route.
-3. Otherwise, the six licensed mood photographs above (non-product: velvet, Jaipur architecture at night, fog, brass), labelled “Mood references · not our store”. No product photos and no product wording.
+The Collection is one aligned grid of six cards (`src/components/gallery/FrameGrid.tsx`): Hookahs, Bowls, Hoses, Mouthpieces, Glass bases, Stems & spares (`collection` in `src/config/imagery.ts`).
+1. **Client product photography** (`business.gallery`, same order) replaces the render in its tile.
+2. Otherwise each tile shows a cut-out of the signature render (`public/images/collection/*.webp`), cropped from the exploded-view layers with sharp. Original work, no third-party licence. Labelled "Illustrative renders" on the page.
 
-Added on 2026-12-07 so the public Gallery is not empty while the product-imagery gate is closed. Rejected while choosing: the Green (Vatika) Gate, Jaipur (`Sqk8stmmxG4`) and a dark arched corridor (`kURRUeKJZ7I`), because they show a deity statue and a shrine interior, which is inappropriate for this brand.
+Removed on 2026-12-08: the six Jaipur mood photographs that filled the Gallery from 2026-12-07 (`gallery/velvet-folds.jpg`, `palace-arch-light.jpg`, `fog-lamps.jpg`, `hawa-mahal-night.jpg`, `brass-disc.jpg`, `jaipur-dome-night.jpg`), on the client's instruction that the site should not read as a Jaipur mood board.
 
-## Legally gated product photography — `legal-review/photography/`
+## Unpublished stock hookah photography — `legal-review/photography/`
 
-These files are **not** in `public/`. They are served only when `legalGates.productImagery` is approved, or in local legal preview. Their titles, alt text and credits live in `legal-review/photography/manifest.json`, so none of that text ships in the public JS bundle (checked in a production build on 2026-12-07).
+These files are **not published** and are kept out of Git. They show coal, smoke or lounge scenes, which `docs/CONTENT-RULES.md` excludes. The client will supply its own product photographs instead. The record below is kept for licensing history.
 
-> **Deployment note:** `legal-review/` is read from disk at request time. On `next start` this works as-is. On serverless hosts, include the folder in the function bundle (e.g. `outputFileTracingIncludes`) **only after** legal approval.
 
-The Gallery shows **six photographs, each of a different subject and from a different shoot**. Each licence was confirmed on its photo page on **2026-12-07**: "Free to use under the Unsplash License" on Unsplash (neither is Unsplash+), and "License: Free" on Pexels. Each file was downloaded once, re-encoded with sharp (longest edge at most 2400 px, sRGB JPEG at q80 with mozjpeg) and stripped of all metadata (no EXIF, XMP or ICC).
+The set holds **six photographs, each of a different subject and from a different shoot**. Each licence was confirmed on its photo page on **2026-12-07**: "Free to use under the Unsplash License" on Unsplash (neither is Unsplash+), and "License: Free" on Pexels. Each file was downloaded once, re-encoded with sharp (longest edge at most 2400 px, sRGB JPEG at q80 with mozjpeg) and stripped of all metadata (no EXIF, XMP or ICC).
 
 | # | File | Subject | Title on source | Creator | Source | Licence |
 |---|---|---|---|---|---|---|
@@ -70,7 +62,7 @@ Retired from the gated set on 2026-12-07 (removed from the folder during the han
 - `hookah-lounge-brass.jpg` (Pexels `31711052`), `hookah-bar-row.jpg` (Pexels `7518765`), `coal-cubes-close.jpg` (Unsplash `JzxOS6RcnJ0`), `bowl-smoke.jpg` (Unsplash `Qq2QfLpFMhQ`): replaced by the new set above.
 - Earlier: `hookah-velvet.jpg` (Unsplash `OUGqm1DjYIc`), `hookah-row.jpg` (Pexels `7518749`), and the three original renders of this site's model (`hookah-render-three-quarter.jpg`, `hookah-render-coal.jpg`, `hookah-render-room.jpg`). The renders can be re-created with `render-model.html?mode=stills&shot=threequarter|coal|room`.
 
-## Exploded-view renders — `legal-review/exploded-view/`
+## Exploded-view renders — `public/renders/hookah/` (published) and `legal-review/exploded-view/` (source)
 
 - **Provenance:** an original procedural 3D model, built in three.js for this project. It is one model, rendered with one camera and one lighting set-up. No stock parts are used and no third-party model licence applies. Blender was not available, so three.js was used instead.
 - **Source:** `legal-review/exploded-view/source/render-model.html`, which writes one PNG per part plus `manifest.json`. To re-render:
@@ -78,10 +70,10 @@ Retired from the gated set on 2026-12-07 (removed from the folder during the han
   2. Symlink `three` to `node_modules/three` and create an empty `out/` folder.
   3. Run `python3 render_server.py <folder> 4173` and open `http://127.0.0.1:4173`.
 - **Masters:** lossless PNGs in `source/`, 1400×2400 RGBA each. `stem-upper.png` and `downstem.png` are `stem.png` split at y = 1560 px, so the glass base can tint the downstem.
-- **Delivery files:** WebP with full-quality alpha, 8–69 KB each: `assembled`, `base`, `downstem`, `stem`, `hose`, `mouthpiece`, `tray`, `bowl`, `lid`, `coal`, `coal-glow`.
+- **Delivery files:** WebP with full-quality alpha, 8–69 KB each. Published in `public/renders/hookah/`: `base`, `downstem`, `stem`, `hose`, `mouthpiece`, `tray`, `bowl`, `lid`, with a `manifest.json` that has no coal layers or effects. Kept unpublished in `legal-review/exploded-view/`: `assembled`, `coal`, `coal-glow` and the full manifest.
 - **Stacking:** every layer is a full transparent frame. Stacking them in `manifest.parts` order reproduces `assembled.webp`; this was checked by compositing.
 - **Manifest:** `manifest.json` holds the central axis, the label anchors and edges, and the joint points, all normalised to 0–1.
-- **Coal and atmosphere:** `?mode=effects` renders `coal.webp` (three charcoal cubes on the heat manager, occluded by the lid) and `coal-glow.webp` (only the lit cracks), in the same frame as the other layers. Both move with the lid. It also writes `effects.json`, which is merged into `manifest.json` as `effects`: emitter points for the coal (`embers`), the vent, the bowl and the mouthpiece tip, plus `unit`, the size of one model unit as a fraction of the frame height. The two coal layers are declared in the manifest's `extraLayers` (which part they move with, and which one is the glow), so their names stay out of the public JS bundle. The live ember, flame and smoke overlay (`src/components/signature/atmosphereFx.ts`) is drawn in the browser from those points. `assembled.webp` does not include the coal. With the coal group hidden, the harness reproduces the existing part layers (checked on 2026-12-07: alpha identical, about 64 dB PSNR on colour).
+- **Coal and atmosphere:** `?mode=effects` renders `coal.webp` (three charcoal cubes on the heat manager, occluded by the lid) and `coal-glow.webp` (only the lit cracks), in the same frame as the other layers. Both move with the lid. It also writes `effects.json`, which is merged into `manifest.json` as `effects`: emitter points for the coal (`embers`), the vent, the bowl and the mouthpiece tip, plus `unit`, the size of one model unit as a fraction of the frame height. The two coal layers are declared in the manifest's `extraLayers` (which part they move with, and which one is the glow), so their names stay out of the public JS bundle. The ember, flame and smoke overlay that used these points was removed from the site on 2026-12-08 (content rules), along with the coal layers. `assembled.webp` does not include the coal. With the coal group hidden, the harness reproduces the existing part layers (checked on 2026-12-07: alpha identical, about 64 dB PSNR on colour).
 - **Rendering stills:** the browser pane's GPU dropped the WebGL context on large stills, so they were rendered with local headless Chrome (an isolated temporary profile with SwiftShader software WebGL) against the same harness: `"Google Chrome" --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=240000 --dump-dom "http://127.0.0.1:<port>/?mode=stills&shot=<shot>"`.
 - **Replacing the model:** to use a different model (for example a client-approved Blender render), export the same full-frame layers with the same names and update `manifest.json`. No code changes are needed.
 
@@ -112,5 +104,5 @@ Retired from the gated set on 2026-12-07 (removed from the folder during the han
 
 ## Still needed from the client
 
-- Authentic, rights-cleared photography of the store: storefront, interior, the bar, material detail, light study and night exterior (six frames, in that order). They go in `business.gallery` in `src/config/business.ts` and automatically replace both the gated photographs and the placeholders.
+- Authentic, rights-cleared product photographs for the Collection: hookahs, bowls, hoses, mouthpieces, glass bases, stems & spares (six, in that order; device only, unlit, no smoke). They go in `business.gallery` in `src/config/business.ts` and replace the render tiles.
 - If product photography is ever approved: the client's own product shots, with property releases, instead of stock.

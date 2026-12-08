@@ -2,12 +2,12 @@ import type { StaticImageData } from "next/image";
 import candlelitLounge from "../../public/images/atmosphere/candlelit-lounge.jpg";
 import velvetDoorway from "../../public/images/story/velvet-doorway.jpg";
 import hazyRidges from "../../public/images/atmosphere/hazy-ridges.jpg";
-import velvetFolds from "../../public/images/gallery/velvet-folds.jpg";
-import palaceArchLight from "../../public/images/gallery/palace-arch-light.jpg";
-import fogLamps from "../../public/images/gallery/fog-lamps.jpg";
-import hawaMahalNight from "../../public/images/gallery/hawa-mahal-night.jpg";
-import brassDisc from "../../public/images/gallery/brass-disc.jpg";
-import jaipurDomeNight from "../../public/images/gallery/jaipur-dome-night.jpg";
+import hookahs from "../../public/images/collection/hookahs.webp";
+import bowls from "../../public/images/collection/bowls.webp";
+import hoses from "../../public/images/collection/hoses.webp";
+import mouthpieces from "../../public/images/collection/mouthpieces.webp";
+import glassBases from "../../public/images/collection/glass-bases.webp";
+import stems from "../../public/images/collection/stems.webp";
 
 /**
  * MOOD PHOTOGRAPHY (licensed stock)
@@ -49,71 +49,22 @@ export const imagery = {
       url: "https://unsplash.com/photos/green-mountains-under-white-sky-during-daytime-JlMs-k1nuHM",
     },
   },
-  /** Gallery mood frames, in grid order (the first is the wide card). Non-product subjects only. */
-  gallery: [
-    {
-      title: "Velvet",
-      image: velvetFolds,
-      alt: "Deep red velvet curtain folds in low light.",
-      credit: { creator: "Nikola Bikar", source: "Unsplash", url: "https://unsplash.com/photos/red-textile-BTxwgNaEwHc" },
-    },
-    {
-      title: "Arch light",
-      image: palaceArchLight,
-      alt: "An arched window glowing at the end of a dark palace corridor in Jaipur.",
-      credit: {
-        creator: "Annie Spratt",
-        source: "Unsplash",
-        url: "https://unsplash.com/photos/black-and-brown-building-ZbQ42sexvGQ",
-      },
-    },
-    {
-      title: "White fog",
-      image: fogLamps,
-      alt: "Street lamps fading into thick fog at night.",
-      credit: {
-        creator: "Danila Perevoshchikov",
-        source: "Unsplash",
-        url: "https://unsplash.com/photos/white-light-on-road-during-night-time-y4EkDeDEoSE",
-      },
-    },
-    {
-      title: "Pink City nights",
-      image: hawaMahalNight,
-      alt: "Hawa Mahal in Jaipur, lit up at dusk.",
-      credit: { creator: "Kirti Kalla", source: "Unsplash", url: "https://unsplash.com/photos/palace-at-night-JRhvllDBhzs" },
-    },
-    {
-      title: "Polished brass",
-      image: brassDisc,
-      alt: "A hand holding a polished brass disc against a dark background.",
-      credit: {
-        creator: "Spencer Liao",
-        source: "Unsplash",
-        url: "https://unsplash.com/photos/hand-holding-polished-gold-sphere-KJeQKbxPw2U",
-      },
-    },
-    {
-      title: "City glow",
-      image: jaipurDomeNight,
-      alt: "A lit dome above the night lights of Jaipur's old city.",
-      credit: {
-        creator: "Pari Jain",
-        source: "Unsplash",
-        url: "https://unsplash.com/photos/a-large-tower-with-a-dome-at-night-jOk3d_FkpqE",
-      },
-    },
-  ],
 } satisfies {
   hero: MoodImage;
   story: MoodImage;
   afterline: MoodImage;
-  gallery: (MoodImage & { title: string })[];
 };
 
-/*
- * Legally gated product photography is deliberately NOT listed here, so none
- * of its text ships in the public JS bundle. Its list lives in
- * legal-review/photography/manifest.json, served by app/legal-review/[...path]
- * only when legalGates.productImagery is open (or in local legal preview).
+/**
+ * COLLECTION TILES: cut-outs of the signature hookah render (original work,
+ * see docs/IMAGE-CREDITS.md). Device parts only: no coal, smoke or in-use
+ * imagery (docs/CONTENT-RULES.md). Grid order; the first is the wide card.
  */
+export const collection: { title: string; note: string; image: StaticImageData; alt: string }[] = [
+  { title: "Hookahs", note: "Complete sets", image: hookahs, alt: "Render of an assembled hookah with a burgundy glass base and champagne-metal stem." },
+  { title: "Bowls", note: "Accessories", image: bowls, alt: "Render of a burgundy hookah bowl." },
+  { title: "Hoses", note: "Accessories", image: hoses, alt: "Render of a dark hookah hose." },
+  { title: "Mouthpieces", note: "Accessories", image: mouthpieces, alt: "Render of a champagne-metal hookah mouthpiece." },
+  { title: "Glass bases", note: "Parts", image: glassBases, alt: "Render of a burgundy glass hookah base." },
+  { title: "Stems & spares", note: "Parts", image: stems, alt: "Render of a champagne-metal hookah stem." },
+];

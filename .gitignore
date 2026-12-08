@@ -41,7 +41,7 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 
-# Legally gated assets: kept local until a recorded legal approval (see src/config/legal.ts).
+# Unpublished assets (coal / smoke stock photos, render coal layers, sources). See docs/CONTENT-RULES.md.
 /legal-review/
 
 # Local tool config

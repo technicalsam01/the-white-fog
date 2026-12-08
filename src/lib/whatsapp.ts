@@ -3,7 +3,7 @@ import { business } from "@/config/business";
 export const enquiryTopics = [
   { id: "general", label: "General enquiry" },
   { id: "visit", label: "Store visit & hours" },
-  { id: "merch", label: "Non-tobacco merchandise" },
+  { id: "merch", label: "Hookahs & accessories" },
   { id: "business", label: "Business & collaborations" },
 ] as const;
 

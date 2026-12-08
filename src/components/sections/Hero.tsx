@@ -397,7 +397,7 @@ export function Hero() {
       </div>
 
       <h1 id="hero-title" className="relative">
-        <span className="sr-only">The White Fog — {business.city}</span>
+        <span className="sr-only">The White Fog — hookahs & accessories, {business.city}</span>
         <span aria-hidden className="relative block">
           {/* the press hairline travels the height of the composition */}
           <span className="pointer-events-none absolute inset-x-0 top-0 bottom-0 block">

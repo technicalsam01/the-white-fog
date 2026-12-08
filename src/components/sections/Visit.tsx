@@ -1,11 +1,11 @@
-import { ArrowUpRight, Clock, MapPin } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
 import { business } from "@/config/business";
 import { RevealText } from "@/components/animations/RevealText";
 import { FogMap } from "@/components/visit/FogMap";
 
-/** Server component. Unverified details (street address, hours, Maps link) stay hidden until supplied. */
+/** Server component. Store details come from config/business.ts (Google Business listing); missing ones stay hidden. */
 export function Visit() {
-  const { lat, lng } = business.cityCoordinates;
+  const { lat, lng } = business.coordinates;
   return (
     <div className="grid gap-16 px-gutter py-section lg:grid-cols-12 lg:items-center">
       <div className="lg:col-span-6">
@@ -15,8 +15,8 @@ export function Visit() {
         </RevealText>
 
         <div className="glass mt-12 rounded-panel p-6 sm:p-8">
-          <dl className={`grid gap-8 ${business.openingHours.length ? "sm:grid-cols-2" : ""}`}>
-            <div>
+          <dl className="grid gap-8 sm:grid-cols-2">
+            <div className="sm:col-span-2">
               <dt className="flex items-center gap-2 eyebrow">
                 <MapPin size={14} aria-hidden /> Address
               </dt>
@@ -41,6 +41,18 @@ export function Visit() {
                 </dd>
               </div>
             )}
+            {business.phone && (
+              <div>
+                <dt className="flex items-center gap-2 eyebrow">
+                  <Phone size={14} aria-hidden /> Phone & WhatsApp
+                </dt>
+                <dd className="mt-3 text-body text-ivory">
+                  <a href={`tel:${business.phone}`} className="tabular-nums underline decoration-line-strong underline-offset-4 transition-colors hover:text-champagne">
+                    {business.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
           {business.mapsUrl && (
             <>
@@ -59,14 +71,13 @@ export function Visit() {
         </div>
       </div>
 
-      {/* Interactive map of the city of Jaipur (public city coordinates, not the
-          store pin). The coordinate graphic is its placeholder and fallback. */}
+      {/* Interactive map with the store pin. The coordinate graphic is its placeholder and fallback. */}
       <figure className="relative mx-auto aspect-[4/5] w-full max-w-[34rem] sm:aspect-square md:aspect-[16/11] md:max-w-none short-land:max-h-[82svh] lg:col-span-6 lg:aspect-square lg:max-h-[min(82svh,52rem)]" aria-labelledby="coord-cap">
         <FogMap
           lat={lat}
           lng={lng}
-          label={business.city}
-          sublabel={`${business.region} · ${business.country}`}
+          label={business.name}
+          sublabel={`Malviya Nagar · ${business.city}`}
           fallback={
             <div className="relative mx-auto aspect-square h-full max-w-full">
               <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>
@@ -96,14 +107,14 @@ export function Visit() {
               </svg>
               <div aria-hidden className="absolute inset-x-0 bottom-0 flex justify-between eyebrow">
                 <span>{lat.toFixed(4)}° N</span>
-                <span className="text-ivory">{business.city}</span>
+                <span className="text-ivory">{business.name}</span>
                 <span>{lng.toFixed(4)}° E</span>
               </div>
             </div>
           }
         />
         <figcaption id="coord-cap" className="sr-only">
-          Map of {business.city}, {business.region}. The pin marks the city centre.
+          Map of {business.city} with a pin at {business.name}, {business.address}.
         </figcaption>
       </figure>
     </div>

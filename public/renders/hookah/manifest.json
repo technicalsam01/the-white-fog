@@ -1,0 +1,141 @@
+{
+  "frame": {
+    "width": 1400,
+    "height": 2400
+  },
+  "axisX": 0.3242,
+  "anchors": {
+    "base": {
+      "x": 0.3257,
+      "y": 0.7961
+    },
+    "stem": {
+      "x": 0.3235,
+      "y": 0.4319
+    },
+    "tray": {
+      "x": 0.5593,
+      "y": 0.2116
+    },
+    "bowl": {
+      "x": 0.412,
+      "y": 0.1142
+    },
+    "lid": {
+      "x": 0.4285,
+      "y": 0.0723
+    },
+    "hose": {
+      "x": 0.7928,
+      "y": 0.7653
+    },
+    "mouthpiece": {
+      "x": 0.9526,
+      "y": 0.6885
+    }
+  },
+  "bounds": {
+    "base": {
+      "x0": 0.0743,
+      "y0": 0.6283,
+      "x1": 0.5764,
+      "y1": 0.9767
+    },
+    "stem": {
+      "x0": 0.1721,
+      "y0": 0.1879,
+      "x1": 0.5114,
+      "y1": 0.9033
+    },
+    "tray": {
+      "x0": 0.07,
+      "y0": 0.1975,
+      "x1": 0.5729,
+      "y1": 0.2396
+    },
+    "bowl": {
+      "x0": 0.2257,
+      "y0": 0.0942,
+      "x1": 0.4164,
+      "y1": 0.205
+    },
+    "lid": {
+      "x0": 0.2093,
+      "y0": 0.0104,
+      "x1": 0.4329,
+      "y1": 0.0921
+    },
+    "hose": {
+      "x0": 0.5043,
+      "y0": 0.5308,
+      "x1": 0.9514,
+      "y1": 0.9358
+    },
+    "mouthpiece": {
+      "x0": 0.91,
+      "y0": 0.6446,
+      "x1": 0.9721,
+      "y1": 0.7979
+    }
+  },
+  "parts": [
+    "downstem",
+    "base",
+    "stem",
+    "hose",
+    "mouthpiece",
+    "tray",
+    "bowl",
+    "lid"
+  ],
+  "edges": {
+    "base": {
+      "l": 0.0814,
+      "r": 0.5693
+    },
+    "stem": {
+      "l": 0.2664,
+      "r": 0.3793
+    },
+    "tray": {
+      "l": 0.0793,
+      "r": 0.5636
+    },
+    "bowl": {
+      "l": 0.2329,
+      "r": 0.4093
+    },
+    "lid": {
+      "l": 0.2143,
+      "r": 0.4271
+    },
+    "hose": {
+      "l": 0.775,
+      "r": 0.81
+    },
+    "mouthpiece": {
+      "l": 0.9343,
+      "r": 0.97
+    }
+  },
+  "joints": {
+    "port": {
+      "x": 0.5114,
+      "y": 0.5296
+    },
+    "mouthpieceBase": {
+      "x": 0.9404,
+      "y": 0.7979
+    }
+  },
+  "ariaLabel": "Exploded view of a hookah: the glass base, stem, hose, mouthpiece, tray, bowl and lid separate along one central axis, then reassemble.",
+  "labels": {
+    "base": "Glass base",
+    "stem": "Stem",
+    "hose": "Hose",
+    "mouthpiece": "Mouthpiece",
+    "tray": "Tray",
+    "bowl": "Bowl",
+    "lid": "Lid"
+  }
+}

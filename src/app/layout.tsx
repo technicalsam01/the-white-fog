@@ -29,7 +29,7 @@ const sans = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(launch.siteUrl),
   title: {
-    default: `${business.name} — ${business.city}`,
+    default: `${business.name} — Hookahs & accessories, ${business.city}`,
     template: `%s — ${business.name}`,
   },
   description: copy.description,

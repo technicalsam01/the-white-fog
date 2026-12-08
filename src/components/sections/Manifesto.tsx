@@ -10,9 +10,9 @@ import { drawChingari, mulberry32, seedChingari } from "@/lib/chingari";
 import { RevealText } from "@/components/animations/RevealText";
 
 const principles = [
-  { k: "Material", line: "Surfaces chosen to be touched, and remembered." },
-  { k: "Light", line: "Low, warm and deliberate — never loud." },
-  { k: "Detail", line: "The last one percent, finished by hand." },
+  { k: "Glass", line: "Clear, weighty bases chosen to hold the light." },
+  { k: "Metal", line: "Stems and trays with a finish worth touching." },
+  { k: "Fit", line: "Every part seated true, from bowl to mouthpiece." },
 ];
 
 /**

@@ -20,27 +20,27 @@ Copy `.env.example` to `.env.local` and fill in what you have. All three are pub
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Verified WhatsApp number, `91` + 10 digits. Until set, the enquiry form and WhatsApp button show a disabled state. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional override for the WhatsApp number, `91` + 10 digits. Defaults to the store number from the Google listing (`src/config/business.ts`). |
 | `NEXT_PUBLIC_SITE_URL` | The live site URL, e.g. `https://example.com`. **Set this for production**: it is used for metadata and social previews. |
-| `NEXT_PUBLIC_LEGAL_PREVIEW` | `1` shows legally gated content in `next dev` only, for legal review. Ignored by production builds. |
 
 ## Before launch
 
 - **Business details** live in `src/config/business.ts`. Every `TODO(client)` there is a fact only you can supply (address, Maps link, hours, Instagram, photography, approved copy). Empty values render an honest "to be confirmed" state, never a guess.
 - **Search indexing** is off (`launch.indexable` in `src/config/business.ts`). Turn it on once the details above are verified.
 - **Legal pages** (`/privacy`, `/terms`) are placeholders and must be written by a qualified legal professional. The privacy policy should mention that the map loads tiles from OpenFreeMap.
-- **Legal gates** in `src/config/legal.ts` keep product imagery, the product render and product wording off. Only open one with a recorded legal approval; see `docs/BLUEPRINT.md`.
+- **Content rules** in `docs/CONTENT-RULES.md` list what is never allowed (tobacco, flavours, smoke, lounge imagery, e-hookahs) and what still needs a lawyer's sign-off.
 
 ## Where things are
 
 | Path | What |
 |---|---|
-| `src/app/` | Page, layout, legal pages, icons, and the gated-asset route |
+| `src/app/` | Page, layout, legal pages and icons |
 | `src/components/sections/` | The page sections, in scroll order |
 | `src/components/visit/` | The interactive map (style, scene, component) |
-| `src/config/` | Business facts, copy, brand colours, motion timings, legal gates, imagery |
-| `legal-review/` | Legally gated assets, served only when their gate is open. Kept out of Git (see `.gitignore`); hand them over separately |
-| `public/images/` | Licensed mood photography |
+| `src/config/` | Business facts, copy, brand colours, motion timings, imagery |
+| `legal-review/` | Unpublished assets (stock hookah photos with coal or smoke, the render's coal layers and its source). Kept out of Git (see `.gitignore`) |
+| `public/renders/hookah/` | Signature exploded-view layers (device only) |
+| `public/images/` | Licensed mood photography and the Collection render tiles |
 | `docs/` | Blueprint, image credits and licences, brand / logo guide |
 
 ## Third-party services

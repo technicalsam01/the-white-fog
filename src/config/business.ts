@@ -6,9 +6,12 @@
  * state instead of inventing data. Never replace a null with a guess.
  */
 
-/** Digits only, international format without "+", e.g. "91XXXXXXXXXX". */
+/** Store number from the Google Business listing (089491 03123), confirmed by the client for WhatsApp. */
+const LISTED_NUMBER = "918949103123";
+
+/** Digits only, international format without "+". The env var overrides the listed number. */
 function readWhatsAppNumber(): string | null {
-  const raw = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
+  const raw = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || LISTED_NUMBER;
   // Indian mobile numbers: 91 + 10 digits starting 6–9.
   return /^91[6-9]\d{9}$/.test(raw) ? raw : null;
 }
@@ -30,30 +33,36 @@ export const business = {
   city: "Jaipur",
   region: "Rajasthan",
   country: "India",
-  /** Public city-centre coordinates of Jaipur (not the store location). */
-  cityCoordinates: { lat: 26.9124, lng: 75.7873 },
+  /**
+   * Store location from the Google Business listing (place pin, plus code VR26+FH Jaipur).
+   * Checked 2026-12-08: the pin decodes to the listing's plus code, and sits beside the
+   * railway line on the Malviya Nagar / Jagatpura side, matching the listed address.
+   */
+  coordinates: { lat: 26.8511642, lng: 75.8114791 },
 
-  // TODO(client): verified street address.
-  address: null as string | null,
-  // TODO(client): verified Google Maps place URL.
-  mapsUrl: null as string | null,
-  // TODO(client): verified phone number for calls, E.164 format.
-  phone: null as string | null,
+  /** Street address as listed on Google ("Under Pas" typo corrected). */
+  address:
+    "10/863, GT Rd, near Railway Under Pass, Vidhyadhar Nagar, Sector 10, Malviya Nagar, Jaipur, Rajasthan 302017" as
+      | string
+      | null,
+  postalCode: "302017",
+  /** Google Maps place page (directions open from there). */
+  mapsUrl:
+    "https://www.google.com/maps/place/THE+WHITE+FOG/@26.8511642,75.8114791,17z/data=!4m6!3m5!1s0x396db674ca7faf03:0x8878d39e68244f9c!8m2!3d26.8511642!4d75.8114791" as
+      | string
+      | null,
+  /** Phone for calls, E.164, from the Google listing. */
+  phone: "+918949103123" as string | null,
+  phoneDisplay: "089491 03123",
   whatsappNumber: readWhatsAppNumber(),
   // TODO(client): verified Instagram profile URL.
   instagramUrl: null as string | null,
-  // TODO(client): opening hours, e.g. [{ days: "Mon – Sat", hours: "11:00 – 21:00" }]
-  openingHours: [] as OpeningHours[],
+  /** From the Google listing: open every day. */
+  openingHours: [{ days: "Every day", hours: "11 AM – 11 PM" }] as OpeningHours[],
   // TODO(client): authentic, rights-cleared photography only.
   gallery: [] as GalleryAsset[],
 
   copyrightYear: 2026,
-
-  /**
-   * Approved product GLB for the signature section. Only used when
-   * legalGates.productVisualization is open. TODO(legal+client).
-   */
-  signatureProductModelUrl: null as string | null,
 } as const;
 
 /**
@@ -62,20 +71,20 @@ export const business = {
  */
 export const copy = {
   // TODO(client): approve tagline.
-  tagline: "A quieter kind of luxury.",
+  tagline: "Premium hookahs & accessories, chosen with a quiet eye.",
   heroAfterline: "Some things are better felt than seen.",
   // TODO(client): approve manifesto.
   manifesto:
-    "We believe the finest things arrive quietly — shaped with patience, finished with intent, and kept for those who notice the detail. Step in, slow down, and let the room do the talking.",
+    "We believe a hookah should be chosen like any fine object — for the weight of the glass, the finish of the metal and the way every part meets the next. At The White Fog we keep hookahs and accessories for those who notice the detail.",
   // TODO(client): approved factual business description (no claims, awards or history unless verified).
   description:
-    "The White Fog is a retail store in Jaipur, Rajasthan. Visit us or start a conversation on WhatsApp for general enquiries.",
+    "The White Fog is a hookah store in Malviya Nagar, Jaipur, for premium hookahs and accessories. Visit the store or message us on WhatsApp.",
 } as const;
 
 export const navigation = [
   { id: "signature", label: "Signature" },
   { id: "story", label: "Story" },
-  { id: "gallery", label: "Gallery" },
+  { id: "collection", label: "Collection" },
   { id: "visit", label: "Visit" },
   { id: "contact", label: "Contact" },
 ] as const;

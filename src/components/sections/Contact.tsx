@@ -10,7 +10,7 @@ export function Contact() {
           Say hello
         </RevealText>
         <p className="mt-8 max-w-[34ch] font-serif text-lead text-fg-muted italic">
-          Questions about visiting, the store, or permitted merchandise — write to us and continue on WhatsApp.
+          Questions about visiting, the store, or our hookahs and accessories — write to us and continue on WhatsApp.
         </p>
       </div>
       <div className="relative lg:col-span-7">

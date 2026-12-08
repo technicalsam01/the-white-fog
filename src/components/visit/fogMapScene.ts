@@ -61,7 +61,7 @@ function pinElement(label: string, sublabel: string) {
 export function createFogMap(container: HTMLElement, o: FogMapOptions): FogMapController {
   const final = {
     center: o.center,
-    zoom: o.mobile ? 11.4 : 12.3,
+    zoom: o.mobile ? 13.4 : 14.2,
     pitch: 52,
     bearing: -18,
   };
