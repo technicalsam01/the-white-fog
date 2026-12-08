@@ -1,6 +1,6 @@
 # The White Fog — website
 
-Single-page brand site for The White Fog, Jaipur. Next.js 16 (App Router), React 19, Tailwind CSS 4, GSAP, three.js and MapLibre GL.
+Single-page brand site for The White Fog, Jaipur. Next.js 16 (App Router), React 19, Tailwind CSS 4, GSAP and MapLibre GL.
 
 ## Run it
 

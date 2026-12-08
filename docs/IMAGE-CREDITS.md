@@ -67,7 +67,7 @@ Retired from the gated set on 2026-12-07 (removed from the folder during the han
 - **Provenance:** an original procedural 3D model, built in three.js for this project. It is one model, rendered with one camera and one lighting set-up. No stock parts are used and no third-party model licence applies. Blender was not available, so three.js was used instead.
 - **Source:** `legal-review/exploded-view/source/render-model.html`, which writes one PNG per part plus `manifest.json`. To re-render:
   1. Put the HTML in a folder as `index.html`.
-  2. Symlink `three` to `node_modules/three` and create an empty `out/` folder.
+  2. Install three.js temporarily (`npm i --no-save three@0.187`; the site no longer depends on it), symlink `three` to `node_modules/three` and create an empty `out/` folder.
   3. Run `python3 render_server.py <folder> 4173` and open `http://127.0.0.1:4173`.
 - **Masters:** lossless PNGs in `source/`, 1400×2400 RGBA each. `stem-upper.png` and `downstem.png` are `stem.png` split at y = 1560 px, so the glass base can tint the downstem.
 - **Delivery files:** WebP with full-quality alpha, 8–69 KB each. Published in `public/renders/hookah/`: `base`, `downstem`, `stem`, `hose`, `mouthpiece`, `tray`, `bowl`, `lid`, with a `manifest.json` that has no coal layers or effects. Kept unpublished in `legal-review/exploded-view/`: `assembled`, `coal`, `coal-glow` and the full manifest.
