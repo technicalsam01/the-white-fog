@@ -17,7 +17,7 @@ const STEP_COUNT = steps.length;
 
 /**
  * Signature exploded view of a hookah (layered renders, scrubbed by scroll).
- * Device only: no coal, smoke or in-use effects (docs/CONTENT-RULES.md).
+ * Includes the coal layers and the ember / flame / smoke overlay.
  */
 export function Signature() {
   const sectionRef = useRef<HTMLElement>(null);

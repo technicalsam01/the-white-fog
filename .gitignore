@@ -41,7 +41,7 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 
-# Unpublished assets (coal / smoke stock photos, render coal layers, sources). See docs/CONTENT-RULES.md.
+# Unpublished working files (unselected stock photos, render sources).
 /legal-review/
 
 # Local tool config

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type CSSProperties } from "react";
 import { getGsap } from "@/lib/gsap";
 import { media } from "@/config/motion";
+import { createAtmosphereFx, type FxManifest } from "@/components/signature/atmosphereFx";
 
 /**
  * EXPLODED VIEW — layered transparent renders of ONE model.
@@ -12,9 +13,8 @@ import { media } from "@/config/motion";
  * them reproduces the assembled object exactly; moving a layer by a percentage
  * of its own size explodes it along the shared axis. To swap in a new model,
  * replace the files in public/renders/hookah and its manifest.json.
- *
- * CONTENT RULE (docs/CONTENT-RULES.md): the device only. No coal, embers,
- * smoke or other in-use effects.
+ * The coal layers and the ember / flame / smoke overlay (atmosphereFx) are
+ * part of the approved design.
  */
 const BASE_URL = "/renders/hookah";
 
@@ -32,6 +32,10 @@ type Manifest = {
   joints: { port: Pt; mouthpieceBase: Pt };
   ariaLabel: string;
   labels: Partial<Record<Group, string>>;
+  /** Emitter points for the ember / smoke overlay (optional). */
+  effects?: FxManifest;
+  /** Extra non-labelled layers (coal, coal glow) and the part they move with. */
+  extraLayers?: Record<string, { group: Group; glow?: boolean }>;
 };
 
 /** Layer → movement group and label side. Order comes from manifest.parts. */
@@ -62,6 +66,7 @@ export type ExplodedViewHandle = { setProgress: (p: number) => void };
 
 export const ExplodedView = forwardRef<ExplodedViewHandle>(function ExplodedView(_props, ref) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const fxRef = useRef<HTMLCanvasElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const progressRef = useRef(0);
   const [manifest, setManifest] = useState<Manifest | null>(null);
@@ -150,6 +155,29 @@ export const ExplodedView = forwardRef<ExplodedViewHandle>(function ExplodedView
     return () => mm.revert();
   }, [manifest]);
 
+  // Ember, flame and smoke overlay. Reads emitter markers that ride inside the part layers.
+  useEffect(() => {
+    if (!manifest?.effects) return;
+    const root = rootRef.current!;
+    const q = (sel: string) => root.querySelector<HTMLElement>(sel)!;
+    const reduced = window.matchMedia(media.reduce).matches;
+    const fx = createAtmosphereFx({
+      canvas: fxRef.current!,
+      root,
+      stack: q("[data-stack]"),
+      embers: [...root.querySelectorAll<HTMLElement>("[data-fx='ember']")],
+      vent: q("[data-fx='vent']"),
+      bowl: q("[data-fx='bowl']"),
+      tip: q("[data-fx='tip']"),
+      glowLayers: [...root.querySelectorAll<HTMLElement>("[data-glow]")],
+      unit: manifest.effects.unit,
+      // reduced motion shows the still anatomy frame (timeline progress 0.62)
+      getProgress: () => (reduced ? 0.62 : progressRef.current),
+      reduced,
+    });
+    return () => fx.dispose();
+  }, [manifest]);
+
   if (failed) return null;
 
   // Visible product box (all parts, hose and mouthpiece included), as fractions of the frame.
@@ -189,9 +217,10 @@ export const ExplodedView = forwardRef<ExplodedViewHandle>(function ExplodedView
             </svg>
 
             {manifest.parts.map((id) => {
-              const spec = layerSpec[id];
+              const spec = layerSpec[id] ?? manifest.extraLayers?.[id];
               if (!spec) return null;
-              const side = spec.side;
+              const side = "side" in spec ? spec.side : undefined;
+              const glow = "glow" in spec && spec.glow;
               const text = side ? manifest.labels[spec.group] : undefined;
               const label = text && side ? { text, side } : null;
               const anchor = manifest.anchors[spec.group];
@@ -201,7 +230,8 @@ export const ExplodedView = forwardRef<ExplodedViewHandle>(function ExplodedView
                   key={id}
                   data-layer
                   data-group={spec.group}
-                  className="pointer-events-none absolute inset-0 will-change-transform"
+                  data-glow={glow ? "" : undefined}
+                  className={`pointer-events-none absolute inset-0 will-change-transform ${glow ? "opacity-60" : ""}`}
                 >
                   <Image
                     src={`${BASE_URL}/${id}.webp`}
@@ -238,9 +268,30 @@ export const ExplodedView = forwardRef<ExplodedViewHandle>(function ExplodedView
                 </div>
               );
             })}
+
+            {/* Effect emitters: invisible points that move with their part. */}
+            {manifest.effects && (
+              <>
+                <div data-layer data-group="lid" aria-hidden className="pointer-events-none absolute inset-0">
+                  {manifest.effects.embers.map((p, i) => (
+                    <span key={i} data-fx="ember" className="absolute size-px" style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }} />
+                  ))}
+                  <span data-fx="vent" className="absolute size-px" style={{ left: `${manifest.effects.vent.x * 100}%`, top: `${manifest.effects.vent.y * 100}%` }} />
+                </div>
+                <div data-layer data-group="bowl" aria-hidden className="pointer-events-none absolute inset-0">
+                  <span data-fx="bowl" className="absolute size-px" style={{ left: `${manifest.effects.bowl.x * 100}%`, top: `${manifest.effects.bowl.y * 100}%` }} />
+                </div>
+                <div data-layer data-group="mouthpiece" aria-hidden className="pointer-events-none absolute inset-0">
+                  <span data-fx="tip" className="absolute size-px" style={{ left: `${manifest.effects.tip.x * 100}%`, top: `${manifest.effects.tip.y * 100}%` }} />
+                </div>
+              </>
+            )}
           </div>
         )}
       </div>
+
+      {/* Ember / smoke overlay: purely visual, never intercepts input or shifts layout. */}
+      {manifest?.effects && <canvas ref={fxRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />}
     </div>
   );
 });

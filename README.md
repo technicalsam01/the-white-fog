@@ -28,7 +28,7 @@ Copy `.env.example` to `.env.local` and fill in what you have. All three are pub
 - **Business details** live in `src/config/business.ts`. Every `TODO(client)` there is a fact only you can supply (address, Maps link, hours, Instagram, photography, approved copy). Empty values render an honest "to be confirmed" state, never a guess.
 - **Search indexing** is off (`launch.indexable` in `src/config/business.ts`). Turn it on once the details above are verified.
 - **Legal pages** (`/privacy`, `/terms`) are placeholders and must be written by a qualified legal professional. The privacy policy should mention that the map loads tiles from OpenFreeMap.
-- **Content rules** in `docs/CONTENT-RULES.md` list what is never allowed (tobacco, flavours, smoke, lounge imagery, e-hookahs) and what still needs a lawyer's sign-off.
+- **Content rules** in `docs/CONTENT-RULES.md` list the specific legal and Google Ads rules that apply (tobacco and flavours, hookah-bar service, e-hookahs) and the items flagged for a lawyer.
 
 ## Where things are
 
@@ -38,8 +38,8 @@ Copy `.env.example` to `.env.local` and fill in what you have. All three are pub
 | `src/components/sections/` | The page sections, in scroll order |
 | `src/components/visit/` | The interactive map (style, scene, component) |
 | `src/config/` | Business facts, copy, brand colours, motion timings, imagery |
-| `legal-review/` | Unpublished assets (stock hookah photos with coal or smoke, the render's coal layers and its source). Kept out of Git (see `.gitignore`) |
-| `public/renders/hookah/` | Signature exploded-view layers (device only) |
+| `legal-review/` | Unpublished working files (stock hookah photos not selected for the site, and the render's source). Kept out of Git (see `.gitignore`) |
+| `public/renders/hookah/` | Signature exploded-view layers, including the coal layers |
 | `public/images/` | Licensed mood photography and the Collection render tiles |
 | `docs/` | Blueprint, image credits and licences, brand / logo guide |
 

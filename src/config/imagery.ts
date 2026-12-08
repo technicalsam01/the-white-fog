@@ -57,8 +57,7 @@ export const imagery = {
 
 /**
  * COLLECTION TILES: cut-outs of the signature hookah render (original work,
- * see docs/IMAGE-CREDITS.md). Device parts only: no coal, smoke or in-use
- * imagery (docs/CONTENT-RULES.md). Grid order; the first is the wide card.
+ * see docs/IMAGE-CREDITS.md). Grid order; the first is the wide card.
  */
 export const collection: { title: string; note: string; image: StaticImageData; alt: string }[] = [
   { title: "Hookahs", note: "Complete sets", image: hookahs, alt: "Render of an assembled hookah with a burgundy glass base and champagne-metal stem." },

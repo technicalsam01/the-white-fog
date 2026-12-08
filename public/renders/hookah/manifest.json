@@ -86,7 +86,9 @@
     "mouthpiece",
     "tray",
     "bowl",
-    "lid"
+    "lid",
+    "coal",
+    "coal-glow"
   ],
   "edges": {
     "base": {
@@ -128,7 +130,7 @@
       "y": 0.7979
     }
   },
-  "ariaLabel": "Exploded view of a hookah: the glass base, stem, hose, mouthpiece, tray, bowl and lid separate along one central axis, then reassemble.",
+  "ariaLabel": "Exploded view of a hookah: the glass base, stem, hose, mouthpiece, tray, bowl and heat manager separate along one central axis, then reassemble.",
   "labels": {
     "base": "Glass base",
     "stem": "Stem",
@@ -136,6 +138,44 @@
     "mouthpiece": "Mouthpiece",
     "tray": "Tray",
     "bowl": "Bowl",
-    "lid": "Lid"
+    "lid": "Heat manager"
+  },
+  "effects": {
+    "embers": [
+      {
+        "x": 0.2836,
+        "y": 0.036
+      },
+      {
+        "x": 0.3681,
+        "y": 0.0358
+      },
+      {
+        "x": 0.3322,
+        "y": 0.0376
+      }
+    ],
+    "vent": {
+      "x": 0.3208,
+      "y": 0.047
+    },
+    "bowl": {
+      "x": 0.3214,
+      "y": 0.0947
+    },
+    "tip": {
+      "x": 0.9598,
+      "y": 0.6454
+    },
+    "unit": 0.13234
+  },
+  "extraLayers": {
+    "coal": {
+      "group": "lid"
+    },
+    "coal-glow": {
+      "group": "lid",
+      "glow": true
+    }
   }
 }

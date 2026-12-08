@@ -17,7 +17,7 @@
 
 1. **Loader** — monogram + counter tied to `document.fonts.ready`; ≤1.6 s; skippable; skipped on repeat visit / reduced motion.
 2. **Hero — "Enter the fog"** — *the* (serif italic) / **WHITE** (letters rise through masks) / **FOG** (letters fall from above and settle with an impact squash). A graded candle-lit lounge photograph sits behind the type, drifts on scroll and dissolves into the whiteout. Scroll: press → crush → letters fall → dust → whiteout → clears to a single serif line.
-3. **Signature — "Anatomy of Quiet"** — layered transparent renders of one hookah model explode along a central axis with connector lines and labels, then reassemble (`src/components/signature/ExplodedView.tsx`, files in `public/renders/hookah/`). Device only: no coal, embers or smoke.
+3. **Signature — "Anatomy of Quiet"** — layered transparent renders of one hookah model explode along a central axis with connector lines and labels, then reassemble (`src/components/signature/ExplodedView.tsx`, files in `public/renders/hookah/`). Coal and coal-glow layers ride with the heat manager; a Canvas 2D overlay (`atmosphereFx.ts`) adds embers, flame and smoke.
 4. **Manifesto** — scroll-scrubbed word illumination; editorial velvet-doorway photograph (mask reveal + parallax) beside the three principles.
 5. **Collection** — one aligned six-card grid with clip reveals: Hookahs, Bowls, Hoses, Mouthpieces, Glass bases, Stems & spares. Each tile shows a cut-out of the signature render until a client product photograph (`business.gallery`, same order) replaces it.
 6. **Visit** — interactive dark map (MapLibre GL + OpenFreeMap/OpenStreetMap, lazy-loaded) with the store pin from the Google listing; the coordinate graphic is its fallback. Address, hours, phone and directions from config.
@@ -26,7 +26,7 @@
 
 ## 3. Content rules
 
-See `docs/CONTENT-RULES.md`. Hookah devices and accessories are shown; tobacco, flavours, smoke, coal, lounge imagery and e-hookahs never are. No ordering, catalogue, checkout or pre-filled promotional WhatsApp messages exist anywhere.
+See `docs/CONTENT-RULES.md`. Hookah devices, accessories and the render's coal / flame / smoke visuals are shown; tobacco and flavours, hookah-bar service and e-hookahs are not, each for a specific rule listed there. No ordering, catalogue, checkout or pre-filled promotional WhatsApp messages exist anywhere.
 
 ## 4. Performance strategy
 
