@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { business, navigation } from "@/config/business";
 import { complianceNotice } from "@/config/compliance";
-import { LogoMark } from "@/components/brand/LogoMark";
+import { Logo } from "@/components/brand/Logo";
 
 export function Footer() {
   return (
@@ -19,11 +19,7 @@ export function Footer() {
 
       <div className="mt-16 grid gap-12 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="flex items-center gap-4 self-start">
-          <LogoMark className="h-14 w-auto shrink-0" strokeWidth={1.8} />
-          <p className="flex flex-col leading-none whitespace-nowrap">
-            <span className="font-serif text-body leading-none text-champagne italic">the</span>
-            <span className="font-display text-title leading-[0.86] font-black tracking-[0.06em] text-ivory">WHITE FOG</span>
-          </p>
+          <Logo className="h-11 w-auto max-w-full shrink-0" title={business.name} />
         </div>
         <nav aria-label="Footer">
           <p className="eyebrow">Navigate</p>

@@ -7,7 +7,7 @@ import { getGsap } from "@/lib/gsap";
 import { openEnquiry } from "@/lib/events";
 import { ease } from "@/config/motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { LogoMark } from "@/components/brand/LogoMark";
+import { Logo } from "@/components/brand/Logo";
 
 export function SiteNav() {
   const headerRef = useRef<HTMLElement>(null);
@@ -100,11 +100,7 @@ export function SiteNav() {
             aria-label={`${business.name} — back to top`}
             className="group flex min-h-11 items-center gap-3 rounded-pill pr-2"
           >
-            <LogoMark className="h-10 w-auto shrink-0" strokeWidth={2} />
-            <span className="flex flex-col leading-none">
-              <span className="font-serif text-[0.95rem] leading-none text-champagne italic">the</span>
-              <span className="font-display text-[1.35rem] leading-[0.86] font-black tracking-[0.06em] whitespace-nowrap text-ivory">WHITE FOG</span>
-            </span>
+            <Logo className="h-8 w-auto shrink-0" />
           </a>
 
           <nav aria-label="Sections" className="glass hidden rounded-pill p-1.5 lg:block">
@@ -165,11 +161,7 @@ export function SiteNav() {
         <div className="flex h-full flex-col overflow-y-auto px-gutter pt-4 pb-10 short-land:pb-4">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-3" aria-hidden>
-              <LogoMark className="h-10 w-auto shrink-0" strokeWidth={2} />
-              <span className="flex flex-col leading-none">
-                <span className="font-serif text-[0.95rem] leading-none text-champagne italic">the</span>
-                <span className="font-display text-[1.35rem] leading-[0.86] font-black tracking-[0.06em] whitespace-nowrap text-ivory">WHITE FOG</span>
-              </span>
+              <Logo className="h-8 w-auto shrink-0" />
             </span>
             <button
               type="button"

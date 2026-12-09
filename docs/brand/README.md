@@ -1,56 +1,66 @@
 # The White Fog — logo
 
-**Status:** proposal, awaiting client approval.
+**Status:** redesign of the client's logo, awaiting client approval.
 
-## The mark: "Doorway"
+Preview: `the-white-fog-logo-preview-rainbow.png` (current, with the rainbow arch). The earlier champagne-arch preview is `the-white-fog-logo-preview.png`.
 
-A slender Jaipur arch drawn in a single champagne line. Three bands of fog drift across its threshold, passing in front of the arch (the line breaks where the fog crosses it). Inside, one small diamond: a warm point of light, and a nod to Jaipur's gem trade.
+## Rainbow arch (client request, 2026-12-09)
 
-Why this one:
-- **Place:** the arch comes from Jaipur's architecture, without being a cliché of it.
-- **Entrance:** it is a doorway, matching the brand's invitation, "Step in, slow down, and let the room do the talking."
-- **Fog:** the name, drawn literally but quietly, fading from bright to faint like the site's fog.
-- **Restraint:** one line weight, two colours, and no ornament beyond the gem. "A quieter kind of luxury."
+The arch is a refined rainbow; everything else (bowl, smoke, type, layout) is unchanged.
+- Seven equal colour bands around the arch, red at the left foot to violet at the right, with smooth OKLab blends between band centres. Built as 18 short arcs, each with a gradient along its chord, so there are no visible steps or seams at any size.
+- On dark backgrounds: `#E04A3F` `#EF8B35` `#F3CB4A` `#4DB26B` `#2F9BD6` `#4F5BD0` `#9B5BD0`. On light backgrounds, deeper versions of the same hues: `#C8332C` `#D9712A` `#C99A16` `#2F8C4E` `#2374BF` `#3B45A8` `#7E3FA6`.
+- Files: `public/brand/rainbow/` (stacked, horizontal and mark, in `-ivory-rainbow` and `-dark-rainbow`, plus the icon; SVG and transparent PNG). The monochrome versions stay single-colour by design.
+- Used on the site: `Logo.tsx`, the map pin, `icon.svg`, `favicon.ico` and `apple-icon.png`.
+- Backups: the champagne-arch files in `public/brand/` are unchanged; the champagne `Logo.tsx`, icons and map-pin mark are in `backup-champagne/`.
 
-It names no product category, so it is safe for public use while `categoryMentions` is off.
+## Source
 
-## Directions explored
+The client's logo is `client/the-white-fog-logo-original.pdf`, an unchanged copy of the file they supplied (CorelDRAW X7 export). It has three parts:
+- a thick semicircular arch with a mottled rainbow fill;
+- a small hookah bowl under the centre of the arch (cup, pinched neck, flat tray, stem), with a small flame above it;
+- "THE WHITE FOG" on one line in heavy capitals with a gold gradient.
 
-See `logo-concepts.png`.
+## What the redesign keeps and changes
 
-| # | Direction | Verdict |
+| Part | Original | Redesign |
 |---|---|---|
-| 01 | **Doorway**: arch, fog and a gem | **Chosen.** Distinctive, tells the story, and still reads at 16 px. |
-| 02 | Fog W: the W of WHITE dissolving into fog | Clever, but it reads as a generic single-letter monogram. |
-| 03 | Pressed wordmark: type only, echoing the hero's press line | Strong on the site, but has no symbol for icons or a favicon. |
-| 04 | Seal: ring text with fog at its centre | Good for print and packaging; too busy at nav size, and the ring text is illegible as a favicon. |
+| Arch | Thick rainbow band | Same semicircle, as a single champagne band (`#C4A58C`), thinner, ends cut flat on the baseline |
+| Bowl | Rainbow fill with a thin outline | Same silhouette (cup, neck, tray, stem), redrawn symmetrically in solid ivory, standing on the arch's baseline |
+| Flame | Small orange zigzag | A soft S-curve of smoke, in keeping with the name |
+| Name | THE WHITE FOG, one line, gold gradient | THE WHITE FOG, one line, Big Shoulders Black (the site's display face), +7% tracking: "THE" in champagne, "WHITE FOG" in ivory |
 
-## Lockups
+No gradients, glows or effects. Two colours on dark backgrounds.
 
-- **Horizontal:** the mark plus *the* (Instrument Serif italic, champagne) over **WHITE FOG** (Big Shoulders Black, ivory, +6% tracking). Used in the site nav.
-- **Stacked:** the mark above the same wordmark, centred.
-- **On light backgrounds:** burgundy `#761E32` replaces champagne, and obsidian `#080708` replaces ivory.
+## Versions (`public/brand/`)
 
-## Colours
-
-Obsidian `#080708` · Ivory `#F1EAE4` · Champagne `#C4A58C` · Burgundy `#761E32` · Wine `#351019` (icon tile).
-
-## Files
+Each is an SVG (type outlined, no fonts needed) and a transparent PNG.
 
 | File | Use |
 |---|---|
-| `the-white-fog-mark.svg` | Mark, vector, for dark backgrounds |
-| `the-white-fog-mark-on-light.svg` | Mark, vector, for light backgrounds |
-| `the-white-fog-lockup-horizontal.png` | Horizontal lockup, transparent, for dark backgrounds |
-| `the-white-fog-lockup-horizontal-on-light.png` | Horizontal lockup, transparent, for light backgrounds |
-| `the-white-fog-lockup-stacked.png` | Stacked lockup, transparent, for dark backgrounds |
-| `logo-concepts.png` | The four directions explored |
-| `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png` | Favicon and home-screen icon: a simplified mark (two fog lines, heavier strokes) on a wine tile |
-| `src/components/brand/LogoMark.tsx` | The mark as a React component (uses the site's colour tokens) |
+| `the-white-fog-stacked-ivory` | Primary: arch and bowl above the name. Dark backgrounds. 2000 px PNG |
+| `the-white-fog-horizontal-ivory` | Mark left, name right. Navbar, footer, narrow spaces. 2400 px PNG |
+| `the-white-fog-mark-ivory` | Arch and bowl only. 1024 px PNG |
+| `…-mono` (all three) | All ivory, for photos or coloured backgrounds |
+| `…-dark` (all three) | Light backgrounds: burgundy `#761E32` arch and "THE", obsidian `#080708` bowl and "WHITE FOG" |
+| `the-white-fog-icon` | Simplified mark on the wine tile (`#351019`): heavier arch, larger bowl, no smoke. For sizes under 48 px. 512 px PNG |
 
-## Notes and usage
+## On the site
 
-- **Wordmark files:** the lockups are PNG because the wordmark uses the site's web fonts (Big Shoulders and Instrument Serif, both under the SIL Open Font License). For fully vector lockups, outline the type in a design tool.
-- **Clear space:** keep at least the width of the gem's diamond × 4 around the mark. Minimum size is 20 px tall on screen. Below 32 px, use the simplified icon.
-- **Where it appears on the site:** nav, loader and footer, as the mark plus wordmark (`LogoMark`); favicon (`src/app/favicon.ico` at 16, 32 and 48 px, plus `icon.svg`); home-screen icon (`apple-icon.png`). The giant outlined "White fog" in the footer is a separate typographic element and is unchanged.
-- **Before final use:** run a trademark search before adopting the mark.
+- `src/components/brand/Logo.tsx`: inline SVG, `variant="horizontal"` (default) or `"stacked"`, coloured with the site's tokens. Used in the navbar and mobile menu (32 px tall), the footer (44 px) and the loader (stacked, 14–21 rem wide).
+- The map pin in Visit (`src/components/visit/fogMapScene.ts`) uses the mark with a heavier arch.
+- Favicon and home-screen icon: `src/app/icon.svg`, `favicon.ico` (16, 32 and 48 px) and `apple-icon.png` (180 px), all from the simplified icon.
+- The hero's hairline doorway outline and the footer's giant outlined "White fog" are separate decorative elements and are unchanged.
+
+## Usage
+
+- **Minimum size:** horizontal 24 px tall; stacked 120 px wide. Below that, use the icon.
+- **Clear space:** at least the bowl's height on every side.
+- Don't recolour the arch with gradients, add effects, or set the name in another typeface.
+
+## Earlier placeholder
+
+`the-white-fog-mark*.svg`, `the-white-fog-lockup-*.png` and `logo-concepts.png` in this folder are the "Doorway" placeholder drawn before the client's logo was supplied. They are no longer used on the site.
+
+## Fonts
+
+Big Shoulders (SIL Open Font License), outlined into the SVGs from the site's own font file.

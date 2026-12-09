@@ -222,7 +222,7 @@
     radial-gradient(120% 85% at 50% 55%, transparent 45%, rgb(8 7 8 / 0.85) 100%),
     linear-gradient(180deg, rgb(8 7 8 / 0.55), transparent 22%, transparent 78%, rgb(8 7 8 / 0.6));
 }
-/* the pin: doorway + pulsing ember + label */
+/* the pin: logo mark + pulsing ember + label */
 .fogmap-pin {
   position: relative;
   width: 34px;
@@ -235,7 +235,7 @@
 .fogmap-pin-mark {
   position: absolute;
   bottom: 18px;
-  width: 24px;
+  width: 34px;
   height: auto;
   filter: drop-shadow(0 0 10px rgb(196 165 140 / 0.45));
   opacity: 0;

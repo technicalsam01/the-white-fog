@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { getGsap } from "@/lib/gsap";
 import { signalReady } from "@/lib/atmosphere";
 import { ease } from "@/config/motion";
-import { LogoMark } from "@/components/brand/LogoMark";
+import { Logo } from "@/components/brand/Logo";
 
 const SEEN_KEY = "twf:intro-seen";
 const MIN_MS = 900;
@@ -118,14 +118,8 @@ export function Loader() {
       style={{ clipPath: "inset(0 0 0% 0)" }}
     >
       <div className="overflow-clip">
-        <div data-mark className="flex flex-col items-center gap-6">
-          <LogoMark className="h-[clamp(5rem,14vw,8rem)] w-auto" strokeWidth={1.4} />
-          <span className="flex flex-col items-center leading-none">
-            <span className="font-serif text-[clamp(1.25rem,3vw,1.75rem)] leading-none text-champagne italic">the</span>
-            <span className="font-display text-[clamp(2rem,6vw,3.25rem)] leading-[0.86] font-black tracking-[0.06em] text-ivory">
-              WHITE FOG
-            </span>
-          </span>
+        <div data-mark className="flex flex-col items-center">
+          <Logo variant="stacked" className="h-auto w-[clamp(14rem,36vw,21rem)]" />
         </div>
       </div>
       <div data-meta className="absolute inset-x-gutter bottom-10 flex items-end justify-between gap-6">
